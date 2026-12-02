@@ -14,7 +14,1178 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            theme: {<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鐵血與王冠：愛德華一世的情緒管理實驗室</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Cinzel & Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
             theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        medieval: {
+                            bg: '#121117',
+                            card: '#1C1A24',
+                            cardBorder: '#2E2B3D',
+                            parchment: '#EAE4D3',
+                            parchmentMuted: '#A89F8D',
+                            crimson: '#8B1E24',
+                            crimsonHover: '#A8282E',
+                            gold: '#D4AF37',
+                            goldMuted: '#997A15',
+                            iron: '#6E7480',
+                            ironDark: '#3A3E47'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121117;
+            color: #EAE4D3;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E2B3D;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        .parchment-texture {
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+        }
+        .tower-pulse {
+            animation: pulseGlow 2.5s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.4)); }
+            50% { filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.85)); }
+        }
+        @keyframes mouthTalk {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1.15); }
+        }
+        .avatar-speaking #avatar-mouth {
+            animation: mouthTalk 0.22s infinite ease-in-out;
+            transform-origin: center;
+        }
+        .avatar-speaking #avatar-aura {
+            filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.75));
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-medieval-crimson selection:text-medieval-parchment">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-medieval-bg/90 backdrop-blur-md border-b border-medieval-cardBorder px-4 sm:px-8 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-medieval-crimson flex items-center justify-center border border-medieval-gold/40 shadow-lg">
+                    <i data-lucide="crown" class="w-5 h-5 text-medieval-gold"></i>
+                </div>
+                <div>
+                    <span class="font-cinzel font-bold text-sm sm:text-base tracking-wider text-medieval-gold block leading-none">EDWARD I</span>
+                    <span class="text-[11px] text-medieval-parchmentMuted tracking-widest">鐵血與王冠：情緒實驗室</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-6 text-xs font-medium text-medieval-parchmentMuted">
+                <a href="#concept" class="hover:text-medieval-gold transition-colors">設計構想與痛點</a>
+                <a href="#avatar-throne" class="hover:text-medieval-gold transition-colors">帝王虛擬人物</a>
+                <a href="#simulation" class="hover:text-medieval-gold transition-colors">怒火模擬試煉</a>
+                <a href="#fortress" class="hover:text-medieval-gold transition-colors">鐵環心理防線</a>
+                <a href="#toolkit" class="hover:text-medieval-gold transition-colors">情緒鍛造清單</a>
+            </div>
+
+            <button id="audioToggle" onclick="toggleAudio()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-medieval-card border border-medieval-cardBorder hover:border-medieval-gold/50 text-xs text-medieval-parchmentMuted hover:text-medieval-gold transition-all" title="開啟/關閉中世紀擬真音效">
+                <i id="audioIcon" data-lucide="volume-x" class="w-4 h-4"></i>
+                <span id="audioText" class="hidden sm:inline">環境音效: 關閉</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative parchment-texture border-b border-medieval-cardBorder pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto text-center space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-medieval-crimson/20 border border-medieval-crimson/50 text-medieval-gold text-xs font-semibold tracking-wider">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-medieval-crimsonHover"></i>
+                <span>互動式歷史心理學體驗 • 1272 - 1307</span>
+            </div>
+
+            <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-medieval-parchment leading-tight">
+                駕馭帝王之怒：<br class="sm:hidden" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-medieval-gold via-amber-200 to-medieval-gold">向長腿愛德華學習情緒掌控</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-sm sm:text-base text-medieval-parchmentMuted leading-relaxed">
+                愛德華一世既是奠定英國議會與法律的卓越君主，也是因毀滅性暴怒而撕裂親情、焚毀城池的「蘇格蘭人之錘」。
+                透過互動歷史模擬，將中世紀的鐵血教訓轉化為現代人的高壓情緒管理防禦系統。
+            </p>
+
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+                <a href="#simulation" onclick="playSwordSound()" class="px-6 py-3 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-sm shadow-lg shadow-medieval-crimson/30 border border-medieval-gold/30 flex items-center gap-2 transition-all transform hover:-translate-y-0.5">
+                    <i data-lucide="swords" class="w-4 h-4 text-medieval-gold"></i>
+                    <span>進入王座怒火試煉</span>
+                </a>
+                <a href="#concept" class="px-6 py-3 rounded-xl bg-medieval-card hover:bg-medieval-cardBorder text-medieval-parchment font-semibold text-sm border border-medieval-cardBorder flex items-center gap-2 transition-all">
+                    <i data-lucide="scroll-text" class="w-4 h-4 text-medieval-gold"></i>
+                    <span>閱讀產品概念構想</span>
+                </a>
+                <a href="#avatar-throne" onclick="playTone(392, 'triangle', 0.2, 0.09)" class="px-6 py-3 rounded-xl bg-medieval-card hover:bg-medieval-cardBorder text-medieval-gold font-bold text-sm border border-medieval-gold/40 flex items-center gap-2 transition-all">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                    <span>與愛德華語音對談</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-12 space-y-20">
+
+        <!-- VIRTUAL AVATAR & VOICE CHAMBER -->
+        <section id="avatar-throne" class="bg-medieval-card rounded-2xl p-6 sm:p-8 border border-medieval-cardBorder shadow-2xl space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-medieval-cardBorder pb-5">
+                <div>
+                    <div class="flex items-center gap-2 text-medieval-gold text-xs font-bold tracking-widest uppercase">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                        <span>ROYAL VIRTUAL AVATAR & VOICE CHAMBER • 帝王虛擬人物與語音</span>
+                    </div>
+                    <h2 class="font-cinzel text-2xl font-bold text-medieval-parchment mt-1">西敏宮王座：聽長腿愛德華親述怒火代價</h2>
+                    <p class="text-xs sm:text-sm text-medieval-parchmentMuted mt-1">切換帝王神情與聲線、使用語音或文字傾訴煩惱，並聆聽愛德華一世的即時語音聖諭。</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="voiceOutputToggle" onclick="toggleVoiceOutput()" class="px-3.5 py-2 rounded-xl bg-medieval-bg border border-medieval-gold/50 text-medieval-gold text-xs font-bold flex items-center gap-1.5 hover:bg-medieval-cardBorder transition-all">
+                        <i id="voiceOutputIcon" data-lucide="audio-lines" class="w-4 h-4"></i>
+                        <span id="voiceOutputText">語音朗讀：開啟</span>
+                    </button>
+                    <button onclick="stopSpeaking()" class="px-3.5 py-2 rounded-xl bg-medieval-bg border border-medieval-cardBorder text-medieval-parchmentMuted hover:text-medieval-parchment text-xs font-semibold flex items-center gap-1.5 transition-all">
+                        <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                        <span>停止朗讀</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Animated SVG Virtual Avatar & Voice Controls -->
+                <div class="lg:col-span-5 bg-medieval-bg rounded-2xl p-5 border border-medieval-cardBorder flex flex-col items-center space-y-4">
+                    <div id="kingAvatarWrapper" class="w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center relative">
+                        <svg id="avatar-aura" viewBox="0 0 220 220" class="w-full h-full transition-all duration-300">
+                            <defs>
+                                <radialGradient id="throneGlow" cx="50%" cy="45%" r="55%">
+                                    <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28" />
+                                    <stop offset="100%" stop-color="#121117" stop-opacity="0" />
+                                </radialGradient>
+                                <linearGradient id="crimsonRobe" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#A8282E" />
+                                    <stop offset="100%" stop-color="#5E1015" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Royal Aura -->
+                            <circle cx="110" cy="110" r="100" fill="url(#throneGlow)" />
+                            <!-- Royal Robe & Ermine Collar -->
+                            <path d="M42,208 C46,162 72,144 110,144 C148,144 174,162 178,208 Z" fill="url(#crimsonRobe)" stroke="#D4AF37" stroke-width="2" />
+                            <path d="M78,146 L110,178 L142,146 L132,140 L110,162 L88,140 Z" fill="#F3EFE6" stroke="#A89F8D" stroke-width="1.2" />
+                            <!-- Neck & Head -->
+                            <rect x="97" y="124" width="26" height="24" rx="8" fill="#D9B38C" />
+                            <ellipse cx="110" cy="96" rx="34" ry="40" fill="#E3C09B" stroke="#8C6A4A" stroke-width="1.5" />
+                            <!-- Longshanks Beard & Hair -->
+                            <path d="M76,94 C74,126 88,145 110,148 C132,145 146,126 144,94 C138,116 126,132 110,134 C94,132 82,116 76,94 Z" fill="#4A3728" />
+                            <path d="M76,84 C74,64 88,54 110,54 C132,54 146,64 144,84 C136,70 124,65 110,65 C96,65 84,70 76,84 Z" fill="#4A3728" />
+                            <!-- Eyebrows (Dynamic Mood) -->
+                            <path id="avatar-brow-left" d="M84,84 L102,88" stroke="#3A291D" stroke-width="3.2" stroke-linecap="round" />
+                            <path id="avatar-brow-right" d="M136,84 L118,88" stroke="#3A291D" stroke-width="3.2" stroke-linecap="round" />
+                            <!-- Eyes -->
+                            <circle cx="94" cy="94" r="4.2" fill="#1E1B18" />
+                            <circle cx="126" cy="94" r="4.2" fill="#1E1B18" />
+                            <circle cx="95.5" cy="92.5" r="1.4" fill="#FFFFFF" />
+                            <circle cx="127.5" cy="92.5" r="1.4" fill="#FFFFFF" />
+                            <!-- Nose -->
+                            <path d="M110,92 L107,108 L113,109" fill="none" stroke="#8C6A4A" stroke-width="2" stroke-linecap="round" />
+                            <!-- Mouth (Lip-Sync Target) -->
+                            <g id="avatar-mouth" transform="translate(110, 119)">
+                                <ellipse cx="0" cy="0" rx="10" ry="3.5" fill="#6E2626" stroke="#3A291D" stroke-width="1.2" />
+                            </g>
+                            <!-- Golden Crown -->
+                            <polygon points="74,58 80,30 98,46 110,24 122,46 140,30 146,58" fill="#D4AF37" stroke="#8E6B13" stroke-width="2" stroke-linejoin="round" />
+                            <circle cx="110" cy="48" r="3.5" fill="#A8282E" />
+                            <circle cx="90" cy="51" r="2.5" fill="#2B6CB0" />
+                            <circle cx="130" cy="51" r="2.5" fill="#2B6CB0" />
+                        </svg>
+                    </div>
+
+                    <!-- Mood Selector -->
+                    <div class="w-full space-y-2">
+                        <span class="text-[11px] font-bold text-medieval-parchmentMuted uppercase tracking-wider block text-center">切換帝王神情</span>
+                        <div class="grid grid-cols-3 gap-2 text-xs">
+                            <button onclick="setKingMood('wrath')" class="px-2.5 py-2 rounded-lg bg-medieval-card border border-medieval-cardBorder hover:border-medieval-crimson text-medieval-parchment font-semibold transition-all">
+                                🔥 鐵血怒意
+                            </button>
+                            <button onclick="setKingMood('strategic')" class="px-2.5 py-2 rounded-lg bg-medieval-card border border-medieval-cardBorder hover:border-medieval-gold text-medieval-parchment font-semibold transition-all">
+                                🛡️ 戰略沉思
+                            </button>
+                            <button onclick="setKingMood('reflective')" class="px-2.5 py-2 rounded-lg bg-medieval-card border border-medieval-cardBorder hover:border-sky-400 text-medieval-parchment font-semibold transition-all">
+                                📜 晚年悔悟
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Voice Preset & Speak Test -->
+                    <div class="w-full bg-medieval-card/80 p-3.5 rounded-xl border border-medieval-cardBorder space-y-2.5">
+                        <div class="grid grid-cols-2 gap-2 text-[11px] text-medieval-parchmentMuted pt-0.5">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>音調 (Pitch)</span>
+                                    <span id="pitchValue" class="text-medieval-gold font-bold">1.15</span>
+                                </div>
+                                <input id="pitchSlider" type="range" min="0.5" max="1.6" step="0.05" value="1.15" oninput="document.getElementById('pitchValue').textContent = parseFloat(this.value).toFixed(2)" class="w-full accent-amber-500 cursor-pointer" />
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>語速 (Rate)</span>
+                                    <span id="rateValue" class="text-medieval-gold font-bold">1.00</span>
+                                </div>
+                                <input id="rateSlider" type="range" min="0.7" max="1.4" step="0.05" value="1.00" oninput="document.getElementById('rateValue').textContent = parseFloat(this.value).toFixed(2)" class="w-full accent-amber-500 cursor-pointer" />
+                            </div>
+                        </div>
+                        <button onclick="speakCurrentSpeech()" class="w-full py-2 rounded-lg bg-medieval-gold/15 hover:bg-medieval-gold/25 border border-medieval-gold/40 text-medieval-gold text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            <span>朗讀目前王座聖諭</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Speech Bubble & Voice/Text Dialogue -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-medieval-bg rounded-2xl p-5 border border-medieval-gold/30 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span id="kingSpeakerBadge" class="text-xs font-bold text-medieval-gold uppercase tracking-wider">愛德華一世 • 鐵血怒意</span>
+                            <span id="speakingIndicator" class="text-xs text-medieval-parchmentMuted">待命聆聽中</span>
+                        </div>
+                        <p id="kingSpeechText" class="text-sm sm:text-base text-medieval-parchment leading-relaxed">
+                            「吾乃金雀花王朝之王愛德華一世。怒火能摧毀城池，也能燒毀你最珍視的盟友與家人。把讓你憤怒的事說出來——讓我看看，你是想成為被怒火吞噬的野獸，還是懂得設防與立法的主宰？」
+                        </p>
+                    </div>
+
+                    <!-- Quick Prompts -->
+                    <div class="space-y-2">
+                        <span class="text-xs text-medieval-parchmentMuted font-medium block">快速向國王發問或傾訴：</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="askKing('工作上有人搶功又推卸責任，我快气炸了該怎麼辦？')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
+                                💼 職場被推卸責任快氣炸
+                            </button>
+                            <button onclick="askKing('家人一直不聽勸告，我忍不住發脾氣後又很後悔。')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
+                                🏠 家人溝通失控後懊悔
+                            </button>
+                            <button onclick="askKing('你當年為什麼會發那麼大的怒火？代價是什麼？')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
+                                👑 國王的暴怒代價是什麼？
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Voice Input (STT) + Text Input -->
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button id="micBtn" onclick="toggleSpeechRecognition()" class="px-4 py-3 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs flex items-center justify-center gap-2 border border-medieval-gold/30 transition-all shrink-0">
+                            <i id="micIcon" data-lucide="mic" class="w-4 h-4 text-medieval-gold"></i>
+                            <span id="micLabel">語音傾訴</span>
+                        </button>
+                        <input id="kingInput" type="text" onkeydown="if(event.key==='Enter') submitKingInput()" placeholder="輸入或用麥克風說出你的怒氣與煩惱..." class="flex-1 bg-medieval-bg border border-medieval-cardBorder focus:border-medieval-gold rounded-xl px-4 py-3 text-sm text-medieval-parchment placeholder-medieval-parchmentMuted focus:outline-none" />
+                        <button onclick="submitKingInput()" class="px-5 py-3 rounded-xl bg-medieval-gold hover:bg-amber-300 text-medieval-bg font-bold text-xs flex items-center justify-center gap-1.5 transition-all shrink-0">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>呈奏聖上</span>
+                        </button>
+                    </div>
+                    <p id="sttStatus" class="text-[11px] text-medieval-parchmentMuted">提示：支援瀏覽器語音辨識（中文 zh-TW）與語音朗讀；若環境不支援麥克風，亦可直接輸入文字互動。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: Product Concept, Target Audience & Emotional Pain Points -->
+        <section id="concept" class="space-y-8">
+            <div class="border-l-4 border-medieval-gold pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-medieval-gold">CONCEPT ARCHITECTURE</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-medieval-parchment mt-1">產品概念構想：以史為鏡的情緒煉金術</h2>
+                <p class="text-sm text-medieval-parchmentMuted mt-1">將枯燥的歷史傳記轉化為可感知、可演練的現代情緒心理學工具。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Target Audience -->
+                <div class="bg-medieval-card rounded-2xl p-6 border border-medieval-cardBorder hover:border-medieval-gold/40 transition-all shadow-xl space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
+                        <i data-lucide="users" class="w-6 h-6 text-medieval-gold"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-medieval-parchment">1. 產品目標受眾 (Target Audience)</h3>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-medieval-parchmentMuted leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-medieval-gold font-bold">•</span>
+                            <span><strong class="text-medieval-parchment">高壓職場管理者與決策者：</strong>經常面臨權威挑戰、責任重擔，容易在緊急時刻產生「控制欲過強」或「易怒決策」的專業人士。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-medieval-gold font-bold">•</span>
+                            <span><strong class="text-medieval-parchment">自我成長與歷史文化愛好者：</strong>對傳統說教式心理文章感到疲乏，渴望透過故事化、遊戲化隱喻學習情緒調節的現代讀者。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Emotional Pain Points -->
+                <div class="bg-medieval-card rounded-2xl p-6 border border-medieval-cardBorder hover:border-medieval-crimson/60 transition-all shadow-xl space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-medieval-crimson/20 border border-medieval-crimson/40 flex items-center justify-center">
+                        <i data-lucide="zap-off" class="w-6 h-6 text-red-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-medieval-parchment">2. 解決的使用者情緒痛點</h3>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-medieval-parchmentMuted leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-400 font-bold">•</span>
+                            <span><strong class="text-medieval-parchment">「毀滅性衝動」後的深層懊悔：</strong>在極度憤怒時說出不可挽回的話（如愛德華怒撕太子衣服、處決敵手引發更大反撲）。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-400 font-bold">•</span>
+                            <span><strong class="text-medieval-parchment">情緒邊界感薄弱：</strong>外界一有挑釁便全盤接招，耗盡心力卻陷入無止盡的內耗與衝突循環。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Learning Mechanism -->
+                <div class="bg-medieval-card rounded-2xl p-6 border border-medieval-cardBorder hover:border-sky-500/40 transition-all shadow-xl space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center">
+                        <i data-lucide="compass" class="w-6 h-6 text-sky-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-medieval-parchment">3. 透過互動學習情緒管理</h3>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-medieval-parchmentMuted leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-sky-400 font-bold">•</span>
+                            <span><strong class="text-medieval-parchment">雙軌對照鏡像法：</strong>讓使用者在現代情境做選擇，即時對照愛德華一世「失控暴君」與「冷靜立法者」的雙面後果。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-sky-400 font-bold">•</span>
+                            <span><strong class="text-medieval-parchment">戰略建築心理隱喻：</strong>將愛德華著名的「威爾斯鐵環城堡」與「模範議會」轉化為建立個人心理界線與內部對話的實作工具。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Interactive Wrath Simulation (Decision Quiz) -->
+        <section id="simulation" class="bg-medieval-card rounded-2xl p-6 sm:p-8 border border-medieval-cardBorder shadow-2xl space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-medieval-cardBorder pb-6">
+                <div>
+                    <div class="flex items-center gap-2 text-medieval-gold text-xs font-bold tracking-widest uppercase">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                        <span>MODULE 01 • 怒火臨界點模擬</span>
+                    </div>
+                    <h2 class="font-cinzel text-2xl font-bold text-medieval-parchment mt-1">王座上的抉擇：你會成為暴君還是智者？</h2>
+                </div>
+
+                <!-- Wrath Meter -->
+                <div class="bg-medieval-bg p-3.5 rounded-xl border border-medieval-cardBorder min-w-[230px]">
+                    <div class="flex justify-between text-xs mb-1.5">
+                        <span class="text-medieval-parchmentMuted font-medium">當前帝王怒氣值 (Wrath Level)</span>
+                        <span id="wrathScoreText" class="font-bold text-medieval-gold">50%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-medieval-ironDark rounded-full overflow-hidden">
+                        <div id="wrathBar" class="h-full bg-gradient-to-r from-amber-500 to-red-600 transition-all duration-500" style="width: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Scenario Container -->
+            <div id="quizContainer" class="space-y-6">
+                <!-- Progress Tabs -->
+                <div class="flex items-center gap-2">
+                    <span id="scenarioStepBadge" class="px-3 py-1 rounded-md bg-medieval-crimson/30 text-medieval-gold text-xs font-bold border border-medieval-crimson/50">情境 1 / 3</span>
+                    <span id="scenarioHistoricalTag" class="text-xs text-medieval-parchmentMuted">歷史對照：1296年 貝里克屠城事件</span>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 id="scenarioTitle" class="text-lg sm:text-xl font-bold text-medieval-parchment">職場與人際中的公開羞辱與背叛</h3>
+                    <p id="scenarioDesc" class="text-sm text-medieval-parchmentMuted leading-relaxed bg-medieval-bg/70 p-4 rounded-xl border border-medieval-cardBorder">
+                        你在重要專案上傾盡全力，卻在公開會議上遭到合作夥伴當眾嘲諷與推卸責任，全場目光都聚焦在你身上。此刻你的血液直衝腦門，你會如何回應？
+                    </p>
+                </div>
+
+                <!-- Options Grid -->
+                <div id="optionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Feedback Box (Hidden until answered) -->
+                <div id="feedbackBox" class="hidden rounded-xl p-5 border transition-all space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span id="feedbackTitle" class="font-bold text-base flex items-center gap-2"></span>
+                        <button onclick="nextScenario()" class="px-4 py-2 rounded-lg bg-medieval-gold text-medieval-bg font-bold text-xs hover:bg-amber-300 transition-colors flex items-center gap-1.5">
+                            <span id="nextBtnText">下一個試煉</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                    <p id="feedbackModern" class="text-xs sm:text-sm text-medieval-parchment leading-relaxed"></p>
+                    <div class="pt-2 border-t border-white/10 text-xs text-medieval-parchmentMuted flex items-start gap-2">
+                        <i data-lucide="landmark" class="w-4 h-4 text-medieval-gold shrink-0 mt-0.5"></i>
+                        <span id="feedbackHistory"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Assessment Summary (Hidden until all scenarios completed) -->
+            <div id="summaryBox" class="hidden text-center py-6 space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-medieval-gold/10 border border-medieval-gold mx-auto flex items-center justify-center">
+                    <i id="summaryIcon" data-lucide="shield-check" class="w-8 h-8 text-medieval-gold"></i>
+                </div>
+                <div class="space-y-2 max-w-xl mx-auto">
+                    <h3 id="summaryRank" class="font-cinzel text-2xl font-bold text-medieval-gold">情緒掌控評估報告</h3>
+                    <p id="summaryText" class="text-sm text-medieval-parchmentMuted leading-relaxed"></p>
+                </div>
+                <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-medieval-card hover:bg-medieval-cardBorder border border-medieval-gold/40 text-medieval-gold text-xs font-bold transition-all">
+                    重新進行怒火試煉
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: The Ring of Iron - Personal Emotional Fortress -->
+        <section id="fortress" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-l-4 border-medieval-gold pl-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-medieval-gold">MODULE 02 • 戰略心理防禦架構</span>
+                    <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-medieval-parchment mt-1">威爾斯「鐵環防線」：築起你的情緒城堡</h2>
+                    <p class="text-sm text-medieval-parchmentMuted mt-1">愛德華一世在威爾斯修築了環狀石堡群以穩固疆土。點擊下方四座戰略要塞，手動指派駐軍並建立不被外界輕易激怒的心智邊界。</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <div class="text-xs text-medieval-gold font-semibold bg-medieval-card px-3.5 py-2 rounded-lg border border-medieval-cardBorder">
+                        已駐守防線：<span id="activeTowersCount">0</span> / 4 座要塞
+                    </div>
+                    <button onclick="resetAllTowers()" class="text-xs text-medieval-parchmentMuted hover:text-medieval-gold font-semibold bg-medieval-card px-3 py-2 rounded-lg border border-medieval-cardBorder hover:border-medieval-gold/50 transition-all">
+                        重置防線
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Interactive SVG Map of the Ring of Iron -->
+                <div class="lg:col-span-6 bg-medieval-card rounded-2xl p-6 border border-medieval-cardBorder flex flex-col items-center justify-center relative min-h-[340px]">
+                    <svg viewBox="0 0 360 280" class="w-full max-w-md h-auto">
+                        <!-- Connecting Defensive Walls -->
+                        <polygon id="wall-path" points="180,45 300,140 180,235 60,140" fill="rgba(212, 175, 55, 0.04)" stroke="#3A3E47" stroke-width="3" stroke-dasharray="6,6" />
+                        <circle cx="180" cy="140" r="42" fill="#121117" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.4" />
+                        <text x="180" y="136" text-anchor="middle" fill="#D4AF37" font-size="10" font-weight="bold">理性核心</text>
+                        <text x="180" y="151" text-anchor="middle" fill="#A89F8D" font-size="8">INNER KEEP</text>
+
+                        <!-- Tower 1: Top (Caernarfon - Boundary) -->
+                        <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectTower(0)">
+                            <circle id="tower-node-0" cx="180" cy="45" r="24" fill="#1C1A24" stroke="#6E7480" stroke-width="2" />
+                            <text x="180" y="49" text-anchor="middle" fill="#EAE4D3" font-size="11" font-weight="bold">界線</text>
+                            <text x="180" y="14" text-anchor="middle" fill="#D4AF37" font-size="9">卡納芬堡 (Caernarfon)</text>
+                        </g>
+
+                        <!-- Tower 2: Right (Conwy - Delay) -->
+                        <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectTower(1)">
+                            <circle id="tower-node-1" cx="300" cy="140" r="24" fill="#1C1A24" stroke="#6E7480" stroke-width="2" />
+                            <text x="300" y="144" text-anchor="middle" fill="#EAE4D3" font-size="11" font-weight="bold">延遲</text>
+                            <text x="300" y="177" text-anchor="middle" fill="#A89F8D" font-size="9">康威堡 (Conwy)</text>
+                        </g>
+
+                        <!-- Tower 3: Bottom (Harlech - Parliament) -->
+                        <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectTower(2)">
+                            <circle id="tower-node-2" cx="180" cy="235" r="24" fill="#1C1A24" stroke="#6E7480" stroke-width="2" />
+                            <text x="180" y="239" text-anchor="middle" fill="#EAE4D3" font-size="11" font-weight="bold">議會</text>
+                            <text x="180" y="271" text-anchor="middle" fill="#A89F8D" font-size="9">哈萊克堡 (Harlech)</text>
+                        </g>
+
+                        <!-- Tower 4: Left (Beaumaris - Detachment) -->
+                        <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectTower(3)">
+                            <circle id="tower-node-3" cx="60" cy="140" r="24" fill="#1C1A24" stroke="#6E7480" stroke-width="2" />
+                            <text x="60" y="144" text-anchor="middle" fill="#EAE4D3" font-size="11" font-weight="bold">護城河</text>
+                            <text x="60" y="177" text-anchor="middle" fill="#A89F8D" font-size="9">博馬里斯堡 (Beaumaris)</text>
+                        </g>
+                    </svg>
+                    <span class="text-[11px] text-medieval-parchmentMuted mt-2">點擊地圖上的四座城堡節點查看說明，並使用右側按鈕指派或撤回駐軍</span>
+                </div>
+
+                <!-- Tower Detail Card -->
+                <div class="lg:col-span-6 bg-medieval-card rounded-2xl p-6 sm:p-8 border border-medieval-cardBorder space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span id="towerBadge" class="px-3 py-1 rounded-full bg-medieval-gold/15 text-medieval-gold text-xs font-bold border border-medieval-gold/30">要塞 01 / 04</span>
+                        <span id="towerStatus" class="text-xs text-medieval-parchmentMuted font-semibold flex items-center gap-1">
+                            <i data-lucide="lock" class="w-4 h-4"></i> 未駐守 / 待部署
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 id="towerTitle" class="font-cinzel text-xl sm:text-2xl font-bold text-medieval-parchment">卡納芬堡：心理界線與主權宣告</h3>
+                        <p id="towerHistorySubtitle" class="text-xs text-medieval-gold mt-1">歷史原型：以君士坦丁堡城牆為藍本的皇家權威堡壘</p>
+                    </div>
+
+                    <p id="towerDesc" class="text-sm text-medieval-parchmentMuted leading-relaxed">
+                        愛德華一世透過宏偉石牆明確劃分「領地邊界」，讓敵人清楚知道越界的代價。在情緒管理中，這代表「事前設立清晰底線」——在平靜時明確告知他人你的原則，而非等到忍無可忍才用暴怒爆炸。
+                    </p>
+
+                    <div class="bg-medieval-bg p-4 rounded-xl border border-medieval-cardBorder space-y-2">
+                        <div class="text-xs font-bold text-medieval-gold flex items-center gap-1.5">
+                            <i data-lucide="shield" class="w-4 h-4"></i>
+                            <span>現代情緒實戰口訣：</span>
+                        </div>
+                        <p id="towerActionPhrase" class="text-xs sm:text-sm text-medieval-parchment italic">
+                            「我願意討論解決方案，但我不接受帶有人身攻擊的對話方式。」
+                        </p>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between">
+                        <button id="activateTowerBtn" onclick="toggleCurrentTower()" class="px-5 py-2.5 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs transition-all cursor-pointer">
+                            指派駐軍（部署防線）
+                        </button>
+                        <div class="flex gap-2">
+                            <button onclick="selectTower((currentTowerIdx + 3) % 4)" class="p-2 rounded-lg bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold/50 text-medieval-parchmentMuted hover:text-medieval-gold">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="selectTower((currentTowerIdx + 1) % 4)" class="p-2 rounded-lg bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold/50 text-medieval-parchmentMuted hover:text-medieval-gold">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Actionable Wrath Forge Checklist -->
+        <section id="toolkit" class="bg-medieval-card rounded-2xl p-6 sm:p-8 border border-medieval-cardBorder space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-medieval-cardBorder pb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-medieval-gold">MODULE 03 • 行動化情緒工具箱</span>
+                    <h2 class="font-cinzel text-2xl font-bold text-medieval-parchment mt-1">1295 模範議會：冷卻怒火行動清單</h2>
+                    <p class="text-xs sm:text-sm text-medieval-parchmentMuted mt-1">當你感覺「長腿愛德華的暴怒」即將湧上心頭時，依序勾選並執行以下四個冷卻步驟：</p>
+                </div>
+                <div class="text-right">
+                    <span id="checklistProgress" class="font-cinzel text-2xl font-bold text-medieval-gold">0 / 4</span>
+                    <span class="block text-[11px] text-medieval-parchmentMuted">完成冷卻儀式</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="checklistGrid">
+                <label class="flex items-start gap-3.5 p-4 rounded-xl bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold/50 cursor-pointer transition-all">
+                    <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                    <div class="space-y-1">
+                        <span class="text-sm font-bold text-medieval-parchment block">1. 放下王冠與配劍（生理抽離 90 秒）</span>
+                        <span class="text-xs text-medieval-parchmentMuted block leading-relaxed">腎上腺素與皮質醇的峰值持續約 90 秒。離開現場或閉眼深呼吸，避免在生理高峰期做出任何決定。</span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3.5 p-4 rounded-xl bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold/50 cursor-pointer transition-all">
+                    <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                    <div class="space-y-1">
+                        <span class="text-sm font-bold text-medieval-parchment block">2. 召開內心「模範議會」（多視角審視）</span>
+                        <span class="text-xs text-medieval-parchmentMuted block leading-relaxed">像愛德華召集貴族、教士與平民一樣，讓內心的「憤怒者」、「理性管家」與「受傷的小孩」輪流發言，而非讓暴君獨裁。</span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3.5 p-4 rounded-xl bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold/50 cursor-pointer transition-all">
+                    <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                    <div class="space-y-1">
+                        <span class="text-sm font-bold text-medieval-parchment block">3. 計算「長遠征伐代價」（後果推演）</span>
+                        <span class="text-xs text-medieval-parchmentMuted block leading-relaxed">問自己：發這頓脾氣雖然爽快 5 分鐘，但會不會像愛德華樹敵蘇格蘭一樣，讓我未來三年付出更慘痛的代價？</span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3.5 p-4 rounded-xl bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold/50 cursor-pointer transition-all">
+                    <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                    <div class="space-y-1">
+                        <span class="text-sm font-bold text-medieval-parchment block">4. 頒布《威斯敏斯特成文法》（堅定表達）</span>
+                        <span class="text-xs text-medieval-parchmentMuted block leading-relaxed">情緒冷卻後，用清晰、不帶情緒字眼的陳述表達立場與規則，展現真正的王者風範。</span>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-medieval-cardBorder py-8 px-4 text-center text-xs text-medieval-parchmentMuted">
+        <p class="font-cinzel text-medieval-gold tracking-wider mb-1">PACTUM SERVA • 堅守誓約，駕馭自我</p>
+        <p>愛德華一世墓碑銘文：「蘇格蘭人之錘在此，堅守誓約。」—— 真正的強大，不在於摧毀敵人，而在於征服內心的怒火。</p>
+    </footer>
+
+    <!-- Interactive Logic & Synthesized Web Audio -->
+    <script>
+        // --- Web Audio API Sound Synthesizer (No external URLs) ---
+        let audioCtx = null;
+        let audioEnabled = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('audioIcon');
+            const text = document.getElementById('audioText');
+            const btn = document.getElementById('audioToggle');
+
+            if (audioEnabled) {
+                initAudio();
+                icon.setAttribute('data-lucide', 'volume-2');
+                text.textContent = '環境音效: 開啟';
+                btn.classList.add('border-medieval-gold', 'text-medieval-gold');
+                playTone(220, 'sine', 0.25, 0.08);
+            } else {
+                icon.setAttribute('data-lucide', 'volume-x');
+                text.textContent = '環境音效: 關閉';
+                btn.classList.remove('border-medieval-gold', 'text-medieval-gold');
+            }
+            lucide.createIcons();
+        }
+
+        function playTone(freq, type = 'triangle', duration = 0.2, volume = 0.1) {
+            if (!audioEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playSwordSound() {
+            if (!audioEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.25);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.25);
+        }
+
+        // --- Virtual Avatar & Voice System (TTS + STT) ---
+        let voiceOutputEnabled = true;
+        let recognition = null;
+        let isListening = false;
+
+        function setKingMood(mood) {
+            const leftBrow = document.getElementById('avatar-brow-left');
+            const rightBrow = document.getElementById('avatar-brow-right');
+            const badge = document.getElementById('kingSpeakerBadge');
+
+            if (mood === 'wrath') {
+                leftBrow.setAttribute('d', 'M84,81 L102,91');
+                rightBrow.setAttribute('d', 'M136,81 L118,91');
+                badge.textContent = '愛德華一世 • 鐵血怒意';
+                playTone(130.81, 'sawtooth', 0.25, 0.08);
+            } else if (mood === 'strategic') {
+                leftBrow.setAttribute('d', 'M84,84 L102,88');
+                rightBrow.setAttribute('d', 'M136,84 L118,88');
+                badge.textContent = '愛德華一世 • 戰略沉思';
+                playTone(220, 'triangle', 0.2, 0.08);
+            } else {
+                leftBrow.setAttribute('d', 'M84,88 L102,83');
+                rightBrow.setAttribute('d', 'M136,88 L118,83');
+                badge.textContent = '愛德華一世 • 晚年悔悟';
+                playTone(196, 'sine', 0.3, 0.08);
+            }
+        }
+
+        function toggleVoiceOutput() {
+            voiceOutputEnabled = !voiceOutputEnabled;
+            const icon = document.getElementById('voiceOutputIcon');
+            const text = document.getElementById('voiceOutputText');
+            const btn = document.getElementById('voiceOutputToggle');
+
+            if (voiceOutputEnabled) {
+                icon.setAttribute('data-lucide', 'audio-lines');
+                text.textContent = '語音朗讀：開啟';
+                btn.classList.add('border-medieval-gold/50', 'text-medieval-gold');
+                btn.classList.remove('border-medieval-cardBorder', 'text-medieval-parchmentMuted');
+            } else {
+                stopSpeaking();
+                icon.setAttribute('data-lucide', 'volume-x');
+                text.textContent = '語音朗讀：關閉';
+                btn.classList.remove('border-medieval-gold/50', 'text-medieval-gold');
+                btn.classList.add('border-medieval-cardBorder', 'text-medieval-parchmentMuted');
+            }
+            lucide.createIcons();
+        }
+
+        function stopSpeaking() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            const wrapper = document.getElementById('kingAvatarWrapper');
+            const indicator = document.getElementById('speakingIndicator');
+            if (wrapper) wrapper.classList.remove('avatar-speaking');
+            if (indicator) indicator.textContent = '待命聆聽中';
+        }
+
+        function speakCurrentSpeech() {
+            const text = document.getElementById('kingSpeechText').textContent;
+            speakText(text);
+        }
+
+        function speakText(text) {
+            if (!voiceOutputEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            const cleanText = text.replace(/[「」—•]/g, ' ');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'zh-TW';
+
+            const pitchSlider = document.getElementById('pitchSlider');
+            const rateSlider = document.getElementById('rateSlider');
+            utterance.pitch = pitchSlider ? parseFloat(pitchSlider.value) : 1.15;
+            utterance.rate = rateSlider ? parseFloat(rateSlider.value) : 1.00;
+
+            const voices = window.speechSynthesis.getVoices();
+            const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh'));
+            if (zhVoice) utterance.voice = zhVoice;
+
+            const wrapper = document.getElementById('kingAvatarWrapper');
+            const indicator = document.getElementById('speakingIndicator');
+
+            utterance.onstart = () => {
+                if (wrapper) wrapper.classList.add('avatar-speaking');
+                if (indicator) indicator.textContent = '王座宣諭中...';
+            };
+            utterance.onend = () => {
+                if (wrapper) wrapper.classList.remove('avatar-speaking');
+                if (indicator) indicator.textContent = '待命聆聽中';
+            };
+            utterance.onerror = () => {
+                if (wrapper) wrapper.classList.remove('avatar-speaking');
+                if (indicator) indicator.textContent = '待命聆聽中';
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function generateKingReply(userText) {
+            const t = userText.toLowerCase();
+            if (t.includes('工作') || t.includes('職場') || t.includes('同事') || t.includes('主管') || t.includes('責任') || t.includes('搶功')) {
+                setKingMood('strategic');
+                return '「在西敏宮與戰場上，推卸責任與背叛屢見不鮮。若你當場咆哮，正中對方下懷——他們會把你塑造成情緒失控的暴君。先守住你的康威堡（延遲 90 秒），留下白紙黑字的紀錄，再用成文法般的冷靜條理在會議上反擊。」';
+            }
+            if (t.includes('家人') || t.includes('父母') || t.includes('孩子') || t.includes('另一半') || t.includes('後悔') || t.includes('脾氣')) {
+                setKingMood('reflective');
+                return '「聽著，吾曾因一時暴怒親手撕碎王太子的禮服，事後卻無比懊悔。怒火對外人是武器，對至親卻是毒藥。先放下你的王冠與配劍，等心跳平復後，再告訴他們你真正擔憂的是什麼。」';
+            }
+            if (t.includes('代價') || t.includes('歷史') || t.includes('為什麼') || t.includes('蘇格蘭') || t.includes('華勒斯')) {
+                setKingMood('wrath');
+                return '「世人稱吾為『蘇格蘭人之錘』，吾以鐵血攻陷貝里克、處決反抗者，以為恐懼能換來永恆服從——結果卻點燃了蘇格蘭數十年的仇恨烈焰，直到吾病逝於征途仍未平息。這就是放縱怒火的代價！」';
+            }
+            setKingMood('strategic');
+            return '「吾已聽見你的心聲。記住：真正的王者從不讓怒氣替自己做決定。先啟動內心的『模範議會』，讓理智、感受與長遠後果三方辯論，再揮出你最精準的一劍。」';
+        }
+
+        function askKing(promptText) {
+            document.getElementById('kingInput').value = promptText;
+            submitKingInput();
+        }
+
+        function submitKingInput() {
+            const input = document.getElementById('kingInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const reply = generateKingReply(text);
+            document.getElementById('kingSpeechText').textContent = reply;
+            input.value = '';
+            speakText(reply);
+        }
+
+        function toggleSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const statusEl = document.getElementById('sttStatus');
+            const micLabel = document.getElementById('micLabel');
+            const micBtn = document.getElementById('micBtn');
+
+            if (!SpeechRecognition) {
+                statusEl.textContent = '此瀏覽器不支援語音辨識（STT），請改用 Chrome / Edge 或直接輸入文字。';
+                statusEl.classList.add('text-amber-400');
+                return;
+            }
+
+            if (isListening && recognition) {
+                recognition.stop();
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'zh-TW';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                isListening = true;
+                micLabel.textContent = '聆聽中...';
+                micBtn.classList.add('ring-2', 'ring-medieval-gold');
+                statusEl.textContent = '正在聆聽你的聲音，請對麥克風說話...';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('kingInput').value = transcript;
+                statusEl.textContent = `已辨識語音：「${transcript}」`;
+                submitKingInput();
+            };
+
+            recognition.onerror = (event) => {
+                statusEl.textContent = `語音辨識中斷（${event.error}），請確認麥克風權限或改用文字輸入。`;
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                micLabel.textContent = '語音傾訴';
+                micBtn.classList.remove('ring-2', 'ring-medieval-gold');
+            };
+
+            recognition.start();
+        }
+
+        // --- Module 01: Wrath Simulation Data & Logic ---
+        const scenarios = [
+            {
+                tag: '歷史對照：1296年 貝里克屠城事件',
+                title: '職場與人際中的公開羞辱與背叛',
+                desc: '你在重要專案上傾盡全力，卻在公開會議上遭到合作夥伴當眾嘲諷與推卸責任，全場目光都聚焦在你身上。此刻你的血液直衝腦門，你會如何回應？',
+                options: [
+                    {
+                        label: '【長腿暴君模式】當場拍桌反擊，揭露對方所有過失，徹底撕破臉',
+                        wrathDelta: +30,
+                        isWise: false,
+                        feedbackTitle: '🔥 短期痛快，卻引發無止盡的全面戰爭',
+                        modern: '當眾反擊雖然宣洩了當下的羞辱感，但會讓所有旁觀者認為你「情緒失控」，並把原本理虧的對手逼成死敵，導致後續專案徹底停擺。',
+                        history: '史實借鏡：1296年貝里克市民嘲諷愛德華一世，愛德華暴怒下令血洗全城，雖奪下城池卻徹底激怒全蘇格蘭，引發長達數十年的獨立戰爭。'
+                    },
+                    {
+                        label: '【模範議會模式】深呼吸 5 秒，冷靜紀錄事實並將焦點拉回數據與分工紀錄',
+                        wrathDelta: -20,
+                        isWise: true,
+                        feedbackTitle: '🛡️ 掌握主導權，展現真正的王者定力',
+                        modern: '不隨對方的情緒挑釁起舞，用客觀證據與平靜語氣回應，反而能讓全場看見你的專業高度，讓對方的失態不攻自破。',
+                        history: '史實借鏡：愛德華一世在1295年建立「模範議會」，透過制度與法規而非純粹武力來協調各方利益，奠定長治久安的基礎。'
+                    }
+                ]
+            },
+            {
+                tag: '歷史對照：怒撕王太子愛德華二世禮服事件',
+                title: '親密關係或下屬反覆犯錯、不聽勸告',
+                desc: '你苦口婆心提醒多次的家人或部屬，依然一意孤行犯下同樣的錯誤，甚至提出令你難以置信的荒唐要求。你感到權威與苦心被徹底踐踏，你會怎麼做？',
+                options: [
+                    {
+                        label: '【毀滅性怒火】情緒大爆發，說出「我對你徹底失望、以後別來找我」等重話',
+                        wrathDelta: +35,
+                        isWise: false,
+                        feedbackTitle: '💔 怒火燒毀了信任橋樑，留下難以彌補的裂痕',
+                        modern: '在憤怒巔峰說出的絕情話語，往往無法解決問題，只會讓對方產生防禦與怨恨，甚至故意唱反調，事後雙方都陷入深深的懊悔。',
+                        history: '史實借鏡：愛德華一世曾因王太子請求封賞寵臣而暴怒，親手抓扯兒子頭髮並撕碎其外衣，導致父子關係嚴重疏離，也為後來的王室悲劇埋下伏筆。'
+                    },
+                    {
+                        label: '【鐵環邊界模式】暫停對話 30 分鐘冷卻，再明確劃定後果與責任歸屬',
+                        wrathDelta: -20,
+                        isWise: true,
+                        feedbackTitle: '🏰 設立清晰心理邊界，既保護自己也促成成長',
+                        modern: '抽離現場避免情緒性言語，冷靜後以「堅定但溫和」的態度表明底線，讓對方為自己的選擇承擔自然後果，而非由你替他發脾氣。',
+                        history: '史實借鏡：愛德華在威爾斯修築堅固石堡作為明確邊界，以穩固的防禦工事取代無休止的消耗戰。'
+                    }
+                ]
+            },
+            {
+                tag: '歷史對照：1307年 伯格-拜-桑茲臨終北伐',
+                title: '計畫趕不上變化，事情失控時的執念',
+                desc: '你精心籌備許久的計畫在最後一刻因為突發狀況被迫延期或重來，看著心血付諸流水，內心湧起一股不顧一切也要硬拚到底的焦躁感。',
+                options: [
+                    {
+                        label: '【不計代價硬幹】熬夜透支、對身邊所有人施壓，哪怕精疲力竭也要立刻討回公道',
+                        wrathDelta: +25,
+                        isWise: false,
+                        feedbackTitle: '⚔️ 執念與怒氣耗盡了最後的生命力',
+                        modern: '當憤怒變成一種「不甘心」的執念，會讓人失去對客觀局勢的判斷，在狀態最差時做出高風險決策，最終傷人傷己。',
+                        history: '史實借鏡：年邁重病的愛德華一世因憤怒羅伯特·布魯斯再度起義，不顧身體衰弱執意親自北伐，最終在行軍途中病逝於邊境。'
+                    },
+                    {
+                        label: '【戰略重整模式】承認不可控因素，先休養生息，重新盤點資源再分階段推進',
+                        wrathDelta: -15,
+                        isWise: true,
+                        feedbackTitle: '👑 懂得戰略撤退的統帥，才能贏得最終勝利',
+                        modern: '接受短期挫敗不代表軟弱，而是將情緒能量轉化為重新佈局的冷靜思考，保存實力等待最佳時機。',
+                        history: '史實借鏡：愛德華早年遠征十字軍與平定國內叛亂時，皆善於審時度勢、分階段構築防線，最終成為中世紀最強大的英格蘭君主。'
+                    }
+                ]
+            }
+        ];
+
+        let currentScenarioIdx = 0;
+        let wrathLevel = 50;
+        let answeredCurrent = false;
+
+        function renderScenario() {
+            const s = scenarios[currentScenarioIdx];
+            answeredCurrent = false;
+
+            document.getElementById('scenarioStepBadge').textContent = `情境 ${currentScenarioIdx + 1} / ${scenarios.length}`;
+            document.getElementById('scenarioHistoricalTag').textContent = s.tag;
+            document.getElementById('scenarioTitle').textContent = s.title;
+            document.getElementById('scenarioDesc').textContent = s.desc;
+            document.getElementById('feedbackBox').classList.add('hidden');
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            s.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'text-left p-5 rounded-xl bg-medieval-bg hover:bg-medieval-cardBorder/80 border border-medieval-cardBorder hover:border-medieval-gold/60 transition-all space-y-2 group cursor-pointer';
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-medieval-gold">選項 ${idx === 0 ? 'A' : 'B'}</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-medieval-parchmentMuted group-hover:text-medieval-gold transition-transform group-hover:translate-x-1"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-medieval-parchment leading-relaxed">${opt.label}</p>
+                `;
+                btn.onclick = () => selectOption(idx);
+                grid.appendChild(btn);
+            });
+
+            lucide.createIcons();
+        }
+
+        function selectOption(optIdx) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const s = scenarios[currentScenarioIdx];
+            const opt = s.options[optIdx];
+
+            wrathLevel = Math.max(0, Math.min(100, wrathLevel + opt.wrathDelta));
+            document.getElementById('wrathScoreText').textContent = `${wrathLevel}%`;
+            document.getElementById('wrathBar').style.width = `${wrathLevel}%`;
+
+            if (opt.isWise) {
+                playTone(392, 'triangle', 0.25, 0.1);
+                setKingMood('strategic');
+            } else {
+                playSwordSound();
+                setKingMood('wrath');
+            }
+
+            const fbBox = document.getElementById('feedbackBox');
+            fbBox.classList.remove('hidden', 'bg-red-950/30', 'border-red-500/40', 'bg-amber-950/30', 'border-medieval-gold/50');
+
+            if (opt.isWise) {
+                fbBox.classList.add('bg-amber-950/30', 'border-medieval-gold/50');
+                document.getElementById('feedbackTitle').className = 'font-bold text-base flex items-center gap-2 text-medieval-gold';
+            } else {
+                fbBox.classList.add('bg-red-950/30', 'border-red-500/40');
+                document.getElementById('feedbackTitle').className = 'font-bold text-base flex items-center gap-2 text-red-400';
+            }
+
+            document.getElementById('feedbackTitle').textContent = opt.feedbackTitle;
+            document.getElementById('feedbackModern').textContent = opt.modern;
+            document.getElementById('feedbackHistory').textContent = opt.history;
+            document.getElementById('nextBtnText').textContent = currentScenarioIdx < scenarios.length - 1 ? '下一個試煉' : '查看情緒評估報告';
+        }
+
+        function nextScenario() {
+            if (currentScenarioIdx < scenarios.length - 1) {
+                currentScenarioIdx++;
+                renderScenario();
+            } else {
+                showSummary();
+            }
+        }
+
+        function showSummary() {
+            document.getElementById('quizContainer').classList.add('hidden');
+            const summaryBox = document.getElementById('summaryBox');
+            summaryBox.classList.remove('hidden');
+
+            const rankEl = document.getElementById('summaryRank');
+            const textEl = document.getElementById('summaryText');
+
+            if (wrathLevel <= 30) {
+                rankEl.textContent = '稱號：冷靜的立法者（英格蘭的查士丁尼）';
+                textEl.textContent = `你的最終怒氣值僅為 ${wrathLevel}%！你成功避開了長腿愛德華「毀滅性暴怒」的陷阱，懂得在衝突中運用制度、邊界與冷靜策略化解危機。`;
+                setKingMood('strategic');
+            } else if (wrathLevel <= 65) {
+                rankEl.textContent = '稱號：鐵腕統帥（剛柔並濟的領主）';
+                textEl.textContent = `你的最終怒氣值為 ${wrathLevel}%。你具備強大的行動力，但在高度挑釁下仍可能被怒火牽動。建議多運用下方的「威爾斯鐵環防線」強化延遲反應機制。`;
+                setKingMood('reflective');
+            } else {
+                rankEl.textContent = '稱號：蘇格蘭人之錘（被怒火反噬的暴君）';
+                textEl.textContent = `你的最終怒氣值高達 ${wrathLevel}%！你的直覺反應與愛德華一世暴怒時極為相似——雖然具備摧毀眼前的力量，卻容易在事後付出親情與人際疏離的沉重代價。`;
+                setKingMood('wrath');
+            }
+        }
+
+        function resetQuiz() {
+            currentScenarioIdx = 0;
+            wrathLevel = 50;
+            document.getElementById('wrathScoreText').textContent = '50%';
+            document.getElementById('wrathBar').style.width = '50%';
+            document.getElementById('summaryBox').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            renderScenario();
+        }
+
+        // --- Module 02: Ring of Iron Fortress Data & Logic ---
+        const towers = [
+            {
+                title: '卡納芬堡：心理界線與主權宣告',
+                subtitle: '歷史原型：以君士坦丁堡城牆為藍本的皇家權威堡壘',
+                desc: '愛德華一世透過宏偉石牆明確劃分「領地邊界」，讓敵人清楚知道越界的代價。在情緒管理中，這代表「事前設立清晰底線」——在平靜時明確告知他人你的原則，而非等到忍無可忍才用暴怒爆炸。',
+                phrase: '「我願意討論解決方案，但我不接受帶有人身攻擊的對話方式。」',
+                active: false
+            },
+            {
+                title: '康威堡：90 秒戰略延遲塔',
+                subtitle: '歷史原型：依山傍海、易守難攻的北威爾斯咽喉要塞',
+                desc: '面對突襲時，堅固的城門能為守軍爭取重整陣型的寶貴時間。當外界刺激引發怒氣時，給自己 90 秒的「戰略延遲」，讓大腦前額葉重新接管杏仁核，避免說出後悔莫及的話。',
+                phrase: '「這件事很重要，我需要冷靜思考 10 分鐘後再給你完整答覆。」',
+                active: false
+            },
+            {
+                title: '哈萊克堡：內在模範議會廳',
+                subtitle: '歷史原型：矗立於懸崖之上、補給線永不中斷的堅韌堡壘',
+                desc: '愛德華召開涵蓋各階層的「模範議會」以凝聚共識。當內心怒火中燒時，召集內在的「衝動者」、「理性官」與「受傷自我」進行多方對話，聽見怒氣背後真正的恐懼或委屈。',
+                phrase: '「我現在這麼生氣，其實是因為我害怕自己的努力不被看見。」',
+                active: false
+            },
+            {
+                title: '博馬里斯堡：同心圓情緒護城河',
+                subtitle: '歷史原型：擁有雙重城牆與海水護城河的對稱建築傑作',
+                desc: '博馬里斯堡利用寬闊的護城河將敵軍阻隔於主堡之外。在人際關係中，學會「課題分離」——別人的情緒失控是他的課題，不讓對方的負能量跨越護城河侵入你的內心核心。',
+                phrase: '「他的無禮反映的是他的修養，我不需要用他的錯誤來懲罰自己。」',
+                active: false
+            }
+        ];
+
+        let currentTowerIdx = 0;
+
+        function renderFortress() {
+            const t = towers[currentTowerIdx];
+            document.getElementById('towerBadge').textContent = `要塞 0${currentTowerIdx + 1} / 04`;
+            document.getElementById('towerTitle').textContent = t.title;
+            document.getElementById('towerHistorySubtitle').textContent = t.subtitle;
+            document.getElementById('towerDesc').textContent = t.desc;
+            document.getElementById('towerActionPhrase').textContent = t.phrase;
+
+            const statusEl = document.getElementById('towerStatus');
+            const btnEl = document.getElementById('activateTowerBtn');
+
+            if (t.active) {
+                statusEl.className = 'text-xs text-emerald-400 font-semibold flex items-center gap-1';
+                statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> 已駐守 / 防線啟動中';
+                btnEl.textContent = '撤回駐軍（解除防線）';
+                btnEl.className = 'px-5 py-2.5 rounded-xl bg-medieval-ironDark hover:bg-medieval-iron text-medieval-parchment font-bold text-xs transition-all cursor-pointer';
+            } else {
+                statusEl.className = 'text-xs text-medieval-parchmentMuted font-semibold flex items-center gap-1';
+                statusEl.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> 未駐守 / 待部署';
+                btnEl.textContent = '指派駐軍（部署防線）';
+                btnEl.className = 'px-5 py-2.5 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs transition-all cursor-pointer';
+            }
+
+            let activeCount = 0;
+            towers.forEach((tower, idx) => {
+                const node = document.getElementById(`tower-node-${idx}`);
+                if (tower.active) {
+                    activeCount++;
+                    node.setAttribute('stroke', '#D4AF37');
+                    node.setAttribute('fill', '#2E2618');
+                    node.classList.add('tower-pulse');
+                } else {
+                    node.setAttribute('stroke', idx === currentTowerIdx ? '#A8282E' : '#6E7480');
+                    node.setAttribute('fill', '#1C1A24');
+                    node.classList.remove('tower-pulse');
+                }
+                node.setAttribute('stroke-width', idx === currentTowerIdx ? '3.5' : '2');
+            });
+
+            document.getElementById('activeTowersCount').textContent = activeCount;
+            const wallPath = document.getElementById('wall-path');
+            if (activeCount === 4) {
+                wallPath.setAttribute('stroke', '#D4AF37');
+                wallPath.removeAttribute('stroke-dasharray');
+            } else {
+                wallPath.setAttribute('stroke', '#3A3E47');
+                wallPath.setAttribute('stroke-dasharray', '6,6');
+            }
+
+            lucide.createIcons();
+        }
+
+        function selectTower(idx) {
+            currentTowerIdx = idx;
+            playTone(261.63 + idx * 40, 'sine', 0.15, 0.08);
+            renderFortress();
+        }
+
+        function toggleCurrentTower() {
+            towers[currentTowerIdx].active = !towers[currentTowerIdx].active;
+            playTone(towers[currentTowerIdx].active ? 523.25 : 196, 'triangle', 0.22, 0.1);
+            renderFortress();
+        }
+
+        function resetAllTowers() {
+            towers.forEach(t => t.active = false);
+            playTone(180, 'sine', 0.2, 0.08);
+            renderFortress();
+        }
+
+        // --- Module 03: Actionable Checklist Logic ---
+        function updateChecklist() {
+            const checkboxes = document.querySelectorAll('#checklistGrid input[type="checkbox"]');
+            let checkedCount = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) checkedCount++;
+            });
+            document.getElementById('checklistProgress').textContent = `${checkedCount} / ${checkboxes.length}`;
+            if (checkedCount > 0) {
+                playTone(329.63 + checkedCount * 55, 'sine', 0.15, 0.08);
+            }
+        }
+
+        // --- Initialize Page ---
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderScenario();
+            renderFortress();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+            }
+        });
+    </script>
+</body>
+</html>
                 extend: {
                     fontFamily: {
                         cinzel: ['Cinzel', 'serif'],
