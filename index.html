@@ -444,10 +444,15 @@
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-medieval-gold">MODULE 02 • 戰略心理防禦架構</span>
                     <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-medieval-parchment mt-1">威爾斯「鐵環防線」：築起你的情緒城堡</h2>
-                    <p class="text-sm text-medieval-parchmentMuted mt-1">愛德華一世在威爾斯修築了環狀石堡群以穩固疆土。點擊下方四座戰略要塞，學習如何建立不被外界輕易激怒的心智邊界。</p>
+                    <p class="text-sm text-medieval-parchmentMuted mt-1">愛德華一世在威爾斯修築了環狀石堡群以穩固疆土。點擊下方四座戰略要塞，手動指派駐軍並建立不被外界輕易激怒的心智邊界。</p>
                 </div>
-                <div class="text-xs text-medieval-gold font-semibold bg-medieval-card px-3.5 py-2 rounded-lg border border-medieval-cardBorder">
-                    已啟動防線：<span id="activeTowersCount">1</span> / 4 座要塞
+                <div class="flex items-center gap-2.5">
+                    <div class="text-xs text-medieval-gold font-semibold bg-medieval-card px-3.5 py-2 rounded-lg border border-medieval-cardBorder">
+                        已駐守防線：<span id="activeTowersCount">0</span> / 4 座要塞
+                    </div>
+                    <button onclick="resetAllTowers()" class="text-xs text-medieval-parchmentMuted hover:text-medieval-gold font-semibold bg-medieval-card px-3 py-2 rounded-lg border border-medieval-cardBorder hover:border-medieval-gold/50 transition-all">
+                        重置防線
+                    </button>
                 </div>
             </div>
 
@@ -463,7 +468,7 @@
 
                         <!-- Tower 1: Top (Caernarfon - Boundary) -->
                         <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectTower(0)">
-                            <circle id="tower-node-0" cx="180" cy="45" r="24" fill="#8B1E24" stroke="#D4AF37" stroke-width="2.5" class="tower-pulse" />
+                            <circle id="tower-node-0" cx="180" cy="45" r="24" fill="#1C1A24" stroke="#6E7480" stroke-width="2" />
                             <text x="180" y="49" text-anchor="middle" fill="#EAE4D3" font-size="11" font-weight="bold">界線</text>
                             <text x="180" y="14" text-anchor="middle" fill="#D4AF37" font-size="9">卡納芬堡 (Caernarfon)</text>
                         </g>
@@ -489,15 +494,15 @@
                             <text x="60" y="177" text-anchor="middle" fill="#A89F8D" font-size="9">博馬里斯堡 (Beaumaris)</text>
                         </g>
                     </svg>
-                    <span class="text-[11px] text-medieval-parchmentMuted mt-2">點擊地圖上的四座城堡節點，檢視對應的情緒心理防禦機制</span>
+                    <span class="text-[11px] text-medieval-parchmentMuted mt-2">點擊地圖上的四座城堡節點查看說明，並使用右側按鈕指派或撤回駐軍</span>
                 </div>
 
                 <!-- Tower Detail Card -->
                 <div class="lg:col-span-6 bg-medieval-card rounded-2xl p-6 sm:p-8 border border-medieval-cardBorder space-y-5">
                     <div class="flex items-center justify-between">
                         <span id="towerBadge" class="px-3 py-1 rounded-full bg-medieval-gold/15 text-medieval-gold text-xs font-bold border border-medieval-gold/30">要塞 01 / 04</span>
-                        <span id="towerStatus" class="text-xs text-emerald-400 font-semibold flex items-center gap-1">
-                            <i data-lucide="check-circle-2" class="w-4 h-4"></i> 防禦已啟動
+                        <span id="towerStatus" class="text-xs text-medieval-parchmentMuted font-semibold flex items-center gap-1">
+                            <i data-lucide="lock" class="w-4 h-4"></i> 未駐守 / 待部署
                         </span>
                     </div>
 
@@ -521,8 +526,8 @@
                     </div>
 
                     <div class="pt-2 flex items-center justify-between">
-                        <button id="activateTowerBtn" onclick="activateCurrentTower()" class="px-5 py-2.5 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs transition-all">
-                            築起此座防禦塔
+                        <button id="activateTowerBtn" onclick="toggleCurrentTower()" class="px-5 py-2.5 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs transition-all cursor-pointer">
+                            指派駐軍（部署防線）
                         </button>
                         <div class="flex gap-2">
                             <button onclick="selectTower((currentTowerIdx + 3) % 4)" class="p-2 rounded-lg bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold/50 text-medieval-parchmentMuted hover:text-medieval-gold">
@@ -1035,7 +1040,7 @@
                 subtitle: '歷史原型：以君士坦丁堡城牆為藍本的皇家權威堡壘',
                 desc: '愛德華一世透過宏偉石牆明確劃分「領地邊界」，讓敵人清楚知道越界的代價。在情緒管理中，這代表「事前設立清晰底線」——在平靜時明確告知他人你的原則，而非等到忍無可忍才用暴怒爆炸。',
                 phrase: '「我願意討論解決方案，但我不接受帶有人身攻擊的對話方式。」',
-                active: true
+                active: false
             },
             {
                 title: '康威堡：高塔瞭望與延遲反應',
@@ -1062,10 +1067,43 @@
 
         let currentTowerIdx = 0;
 
+        function syncTowerVisuals() {
+            let activeCount = 0;
+            towers.forEach((t, idx) => {
+                const node = document.getElementById(`tower-node-${idx}`);
+                if (!node) return;
+                if (t.active) {
+                    activeCount++;
+                    node.setAttribute('fill', '#8B1E24');
+                    node.setAttribute('stroke', '#D4AF37');
+                    node.setAttribute('stroke-width', '2.5');
+                    node.classList.add('tower-pulse');
+                } else {
+                    node.setAttribute('fill', '#1C1A24');
+                    node.setAttribute('stroke', idx === currentTowerIdx ? '#D4AF37' : '#6E7480');
+                    node.setAttribute('stroke-width', idx === currentTowerIdx ? '2.5' : '2');
+                    node.classList.remove('tower-pulse');
+                }
+            });
+
+            document.getElementById('activeTowersCount').textContent = activeCount;
+            const wallPath = document.getElementById('wall-path');
+            if (wallPath) {
+                if (activeCount === 4) {
+                    wallPath.setAttribute('stroke', '#D4AF37');
+                    wallPath.removeAttribute('stroke-dasharray');
+                } else {
+                    wallPath.setAttribute('stroke', '#3A3E47');
+                    wallPath.setAttribute('stroke-dasharray', '6,6');
+                }
+            }
+        }
+
         function selectTower(idx) {
             currentTowerIdx = idx;
             const t = towers[idx];
             playTone(330 + idx * 55, 'sine', 0.15, 0.08);
+            syncTowerVisuals();
 
             document.getElementById('towerBadge').textContent = `要塞 0${idx + 1} / 04`;
             document.getElementById('towerTitle').textContent = t.title;
@@ -1078,37 +1116,34 @@
 
             if (t.active) {
                 statusEl.className = 'text-xs text-emerald-400 font-semibold flex items-center gap-1';
-                statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> 防禦已啟動';
-                btnEl.textContent = '此防禦要塞已駐守';
-                btnEl.className = 'px-5 py-2.5 rounded-xl bg-emerald-900/40 border border-emerald-500/40 text-emerald-300 font-bold text-xs cursor-default';
+                statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> 已駐守';
+                btnEl.textContent = '撤回駐軍（解除防線）';
+                btnEl.className = 'px-5 py-2.5 rounded-xl bg-emerald-900/40 hover:bg-red-950/50 border border-emerald-500/40 hover:border-red-500/40 text-emerald-300 hover:text-red-300 font-bold text-xs transition-all cursor-pointer';
             } else {
                 statusEl.className = 'text-xs text-medieval-parchmentMuted font-semibold flex items-center gap-1';
-                statusEl.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> 尚未築起防線';
-                btnEl.textContent = '築起此座防禦塔';
+                statusEl.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> 未駐守 / 待部署';
+                btnEl.textContent = '指派駐軍（部署防線）';
                 btnEl.className = 'px-5 py-2.5 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs transition-all cursor-pointer';
             }
             lucide.createIcons();
         }
 
-        function activateCurrentTower() {
-            if (towers[currentTowerIdx].active) return;
-            towers[currentTowerIdx].active = true;
-            playSwordSound();
-
-            const node = document.getElementById(`tower-node-${currentTowerIdx}`);
-            node.setAttribute('fill', '#8B1E24');
-            node.setAttribute('stroke', '#D4AF37');
-            node.setAttribute('stroke-width', '2.5');
-            node.classList.add('tower-pulse');
-
-            const activeCount = towers.filter(t => t.active).length;
-            document.getElementById('activeTowersCount').textContent = activeCount;
-
-            if (activeCount === 4) {
-                document.getElementById('wall-path').setAttribute('stroke', '#D4AF37');
-                document.getElementById('wall-path').removeAttribute('stroke-dasharray');
+        function toggleCurrentTower() {
+            const target = towers[currentTowerIdx];
+            target.active = !target.active;
+            if (target.active) {
+                playSwordSound();
+            } else {
+                playTone(220, 'triangle', 0.16, 0.08);
             }
+            selectTower(currentTowerIdx);
+        }
 
+        function resetAllTowers() {
+            towers.forEach(t => {
+                t.active = false;
+            });
+            playTone(196, 'sine', 0.2, 0.08);
             selectTower(currentTowerIdx);
         }
 
