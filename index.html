@@ -238,27 +238,20 @@
 
                     <!-- Voice Preset & Speak Test -->
                     <div class="w-full bg-medieval-card/80 p-3.5 rounded-xl border border-medieval-cardBorder space-y-2.5">
-                        <div class="flex items-center justify-between text-[11px] border-b border-medieval-cardBorder/80 pb-2">
-                            <span class="text-medieval-parchmentMuted flex items-center gap-1">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-medieval-gold"></i>
-                                <span>聲線狀態</span>
-                            </span>
-                            <span id="maleVoiceEngineBadge" class="text-medieval-gold font-bold">男聲引擎已鎖定</span>
-                        </div>
                         <div class="grid grid-cols-2 gap-2 text-[11px] text-medieval-parchmentMuted pt-0.5">
                             <div>
                                 <div class="flex justify-between mb-1">
                                     <span>音調 (Pitch)</span>
-                                    <span id="pitchValue" class="text-medieval-gold font-bold">0.65</span>
+                                    <span id="pitchValue" class="text-medieval-gold font-bold">0.75</span>
                                 </div>
-                                <input id="pitchSlider" type="range" min="0.45" max="1.10" step="0.05" value="0.65" oninput="document.getElementById('pitchValue').textContent = parseFloat(this.value).toFixed(2)" class="w-full accent-amber-500 cursor-pointer" />
+                                <input id="pitchSlider" type="range" min="0.5" max="1.4" step="0.05" value="0.75" oninput="document.getElementById('pitchValue').textContent = parseFloat(this.value).toFixed(2)" class="w-full accent-amber-500 cursor-pointer" />
                             </div>
                             <div>
                                 <div class="flex justify-between mb-1">
                                     <span>語速 (Rate)</span>
-                                    <span id="rateValue" class="text-medieval-gold font-bold">0.90</span>
+                                    <span id="rateValue" class="text-medieval-gold font-bold">0.92</span>
                                 </div>
-                                <input id="rateSlider" type="range" min="0.7" max="1.4" step="0.05" value="0.90" oninput="document.getElementById('rateValue').textContent = parseFloat(this.value).toFixed(2)" class="w-full accent-amber-500 cursor-pointer" />
+                                <input id="rateSlider" type="range" min="0.7" max="1.4" step="0.05" value="0.92" oninput="document.getElementById('rateValue').textContent = parseFloat(this.value).toFixed(2)" class="w-full accent-amber-500 cursor-pointer" />
                             </div>
                         </div>
                         <button onclick="speakCurrentSpeech()" class="w-full py-2 rounded-lg bg-medieval-gold/15 hover:bg-medieval-gold/25 border border-medieval-gold/40 text-medieval-gold text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
@@ -744,58 +737,31 @@
             speakText(text);
         }
 
-        function resolveMaleVoiceEngine() {
-            if (!('speechSynthesis' in window)) return { voice: null, isNativeMale: false };
+        function getPreferredMaleVoice() {
             const voices = window.speechSynthesis.getVoices();
-            if (!voices || voices.length === 0) return { voice: null, isNativeMale: false };
+            if (!voices || voices.length === 0) return null;
 
-            const femaleKeywords = [
-                'meijia', '美佳', 'tingting', '婷婷', 'sin-ji', 'sinji', 'hanhan', '涵涵',
-                'xiaoxiao', '曉曉', 'xiaoyi', '曉伊', 'yaoyao', '瑤瑤', 'huihui', '慧慧',
-                'lili', '麗麗', 'yating', '雅婷', 'zhiyu', '知瑜', 'hsiaoyu', '曉雨',
-                'female', 'woman', 'girl', '女'
-            ];
-            const maleKeywords = [
-                'yunjhe', '雲哲', 'zhiwei', '志偉', 'danny', 'yunyang', '雲揚',
-                'yunjian', '雲健', 'yunxi', '雲希', 'kangkang', '康康', 'qiang', '強',
-                'male', 'man', '男'
-            ];
+            const maleKeywords = ['yunjhe', 'zhiwei', 'danny', 'male', 'man', 'boy', 'kangkang', 'yunyang', 'yunjian', '男'];
+            const zhVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes('zh'));
 
-            const isFemale = (v) => {
-                const name = (v.name || '').toLowerCase();
-                return femaleKeywords.some(k => name.includes(k));
-            };
-            const isMale = (v) => {
-                const name = (v.name || '').toLowerCase();
-                return maleKeywords.some(k => name.includes(k));
-            };
-            const isZh = (v) => {
-                const lang = (v.lang || '').toLowerCase();
-                return lang.includes('zh') || lang.includes('cmn') || lang.includes('yue');
-            };
+            // 1. Prioritize Taiwan Mandarin (zh-TW) male voices
+            const twMale = zhVoices.find(v =>
+                v.lang.toLowerCase().includes('tw') &&
+                maleKeywords.some(kw => v.name.toLowerCase().includes(kw))
+            );
+            if (twMale) return twMale;
 
-            // 1. 優先尋找明確為中文的男聲引擎
-            const zhMale = voices.find(v => isZh(v) && isMale(v) && !isFemale(v));
-            if (zhMale) return { voice: zhMale, isNativeMale: true };
+            // 2. Any Chinese (zh) male voice
+            const anyZhMale = zhVoices.find(v =>
+                maleKeywords.some(kw => v.name.toLowerCase().includes(kw))
+            );
+            if (anyZhMale) return anyZhMale;
 
-            // 2. 次選：排除所有已知女聲後的中文語音（可能為系統預設中性/男聲）
-            const zhNonFemale = voices.find(v => isZh(v) && !isFemale(v));
-            if (zhNonFemale) return { voice: zhNonFemale, isNativeMale: false };
+            // 3. Fallback to zh-TW voice (with low pitch 0.75 applied)
+            const twVoice = zhVoices.find(v => v.lang.toLowerCase().includes('tw'));
+            if (twVoice) return twVoice;
 
-            // 3. 若系統（如 macOS/iOS Safari/Chrome）僅提供 Meijia 等女聲，則選用 zh-TW 並強制降頻為低沉男中低音
-            const zhFallback = voices.find(v => (v.lang || '').toLowerCase().includes('zh-tw')) || voices.find(v => isZh(v));
-            return { voice: zhFallback || null, isNativeMale: false };
-        }
-
-        function updateMaleVoiceBadge() {
-            const badge = document.getElementById('maleVoiceEngineBadge');
-            if (!badge) return;
-            const { voice, isNativeMale } = resolveMaleVoiceEngine();
-            if (isNativeMale && voice) {
-                badge.textContent = `男聲引擎已鎖定 (${voice.name.split(' ')[0]})`;
-            } else {
-                badge.textContent = '男聲引擎已鎖定 (低沉男音調校)';
-            }
+            return zhVoices[0] || null;
         }
 
         function speakText(text) {
@@ -808,15 +774,11 @@
 
             const pitchSlider = document.getElementById('pitchSlider');
             const rateSlider = document.getElementById('rateSlider');
-            const userPitch = pitchSlider ? parseFloat(pitchSlider.value) : 0.65;
-            const userRate = rateSlider ? parseFloat(rateSlider.value) : 0.90;
+            utterance.pitch = pitchSlider ? parseFloat(pitchSlider.value) : 0.75;
+            utterance.rate = rateSlider ? parseFloat(rateSlider.value) : 0.92;
 
-            const { voice, isNativeMale } = resolveMaleVoiceEngine();
-            if (voice) utterance.voice = voice;
-
-            // 若系統僅提供單一預設女聲（如 macOS/iOS 的 Meijia），強制壓低音頻至 0.58~0.65 男中低音域，絕不呈現女聲
-            utterance.pitch = isNativeMale ? userPitch : Math.min(userPitch, 0.62);
-            utterance.rate = userRate;
+            const selectedVoice = getPreferredMaleVoice();
+            if (selectedVoice) utterance.voice = selectedVoice;
 
             const wrapper = document.getElementById('kingAvatarWrapper');
             const indicator = document.getElementById('speakingIndicator');
@@ -1228,11 +1190,7 @@
             renderScenario();
             renderFortress();
             if ('speechSynthesis' in window) {
-                updateMaleVoiceBadge();
-                window.speechSynthesis.onvoiceschanged = () => {
-                    window.speechSynthesis.getVoices();
-                    updateMaleVoiceBadge();
-                };
+                window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
             }
         });
     </script>
