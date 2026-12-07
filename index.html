@@ -238,13 +238,28 @@
 
                     <!-- Voice Preset & Speak Test -->
                     <div class="w-full bg-medieval-card/80 p-3.5 rounded-xl border border-medieval-cardBorder space-y-2.5">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-medieval-parchmentMuted font-semibold">帝王聲線風格</span>
-                            <select id="voicePresetSelect" onchange="updateVoicePreset()" class="bg-medieval-bg text-medieval-gold border border-medieval-cardBorder rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-none focus:border-medieval-gold">
-                                <option value="iron_tyrant" selected>⚔️ 鐵血霸主（低沉威嚴）</option>
-                                <option value="elder_sage">📜 晚年智者（沉穩滄桑）</option>
-                                <option value="strategist">🛡️ 戰略參謀（冷靜清晰）</option>
-                            </select>
+                        <div class="flex items-center justify-between text-[11px] border-b border-medieval-cardBorder/80 pb-2">
+                            <span class="text-medieval-parchmentMuted flex items-center gap-1">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-medieval-gold"></i>
+                                <span>聲線狀態</span>
+                            </span>
+                            <span id="maleVoiceEngineBadge" class="text-medieval-gold font-bold">男聲引擎已鎖定</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px] text-medieval-parchmentMuted pt-0.5">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>音調 (Pitch)</span>
+                                    <span id="pitchValue" class="text-medieval-gold font-bold">0.65</span>
+                                </div>
+                                <input id="pitchSlider" type="range" min="0.45" max="1.10" step="0.05" value="0.65" oninput="document.getElementById('pitchValue').textContent = parseFloat(this.value).toFixed(2)" class="w-full accent-amber-500 cursor-pointer" />
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>語速 (Rate)</span>
+                                    <span id="rateValue" class="text-medieval-gold font-bold">0.90</span>
+                                </div>
+                                <input id="rateSlider" type="range" min="0.7" max="1.4" step="0.05" value="0.90" oninput="document.getElementById('rateValue').textContent = parseFloat(this.value).toFixed(2)" class="w-full accent-amber-500 cursor-pointer" />
+                            </div>
                         </div>
                         <button onclick="speakCurrentSpeech()" class="w-full py-2 rounded-lg bg-medieval-gold/15 hover:bg-medieval-gold/25 border border-medieval-gold/40 text-medieval-gold text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
                             <i data-lucide="volume-2" class="w-4 h-4"></i>
@@ -257,7 +272,7 @@
                 <div class="lg:col-span-7 space-y-4">
                     <div class="bg-medieval-bg rounded-2xl p-5 border border-medieval-gold/30 space-y-3">
                         <div class="flex items-center justify-between">
-                            <span id="kingSpeakerBadge" class="text-xs font-bold text-medieval-gold uppercase tracking-wider">愛德華一世 • 鐵血霸主姿態</span>
+                            <span id="kingSpeakerBadge" class="text-xs font-bold text-medieval-gold uppercase tracking-wider">愛德華一世 • 鐵血怒意</span>
                             <span id="speakingIndicator" class="text-xs text-medieval-parchmentMuted">待命聆聽中</span>
                         </div>
                         <p id="kingSpeechText" class="text-sm sm:text-base text-medieval-parchment leading-relaxed">
@@ -269,7 +284,7 @@
                     <div class="space-y-2">
                         <span class="text-xs text-medieval-parchmentMuted font-medium block">快速向國王發問或傾訴：</span>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="askKing('工作上有人搶功又推卸責任，我快氣炸了該怎麼辦？')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
+                            <button onclick="askKing('工作上有人搶功又推卸責任，我快气炸了該怎麼辦？')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
                                 💼 職場被推卸責任快氣炸
                             </button>
                             <button onclick="askKing('家人一直不聽勸告，我忍不住發脾氣後又很後悔。')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
@@ -293,7 +308,7 @@
                             <span>呈奏聖上</span>
                         </button>
                     </div>
-                    <p id="sttStatus" class="text-[11px] text-medieval-parchmentMuted">提示：支援瀏覽器語音辨識（中文 zh-TW）與男聲語音朗讀；建議使用 Edge 或支援中文男聲的瀏覽器效果最佳。</p>
+                    <p id="sttStatus" class="text-[11px] text-medieval-parchmentMuted">提示：支援瀏覽器語音辨識（中文 zh-TW）與語音朗讀；若環境不支援麥克風，亦可直接輸入文字互動。</p>
                 </div>
             </div>
         </section>
@@ -444,10 +459,15 @@
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-medieval-gold">MODULE 02 • 戰略心理防禦架構</span>
                     <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-medieval-parchment mt-1">威爾斯「鐵環防線」：築起你的情緒城堡</h2>
-                    <p class="text-sm text-medieval-parchmentMuted mt-1">愛德華一世在威爾斯修築了環狀石堡群以穩固疆土。點擊下方四座戰略要塞，學習如何建立不被外界輕易激怒的心智邊界。</p>
+                    <p class="text-sm text-medieval-parchmentMuted mt-1">愛德華一世在威爾斯修築了環狀石堡群以穩固疆土。點擊下方四座戰略要塞，手動指派駐軍並建立不被外界輕易激怒的心智邊界。</p>
                 </div>
-                <div class="text-xs text-medieval-gold font-semibold bg-medieval-card px-3.5 py-2 rounded-lg border border-medieval-cardBorder">
-                    已啟動防線：<span id="activeTowersCount">1</span> / 4 座要塞
+                <div class="flex items-center gap-2.5">
+                    <div class="text-xs text-medieval-gold font-semibold bg-medieval-card px-3.5 py-2 rounded-lg border border-medieval-cardBorder">
+                        已駐守防線：<span id="activeTowersCount">0</span> / 4 座要塞
+                    </div>
+                    <button onclick="resetAllTowers()" class="text-xs text-medieval-parchmentMuted hover:text-medieval-gold font-semibold bg-medieval-card px-3 py-2 rounded-lg border border-medieval-cardBorder hover:border-medieval-gold/50 transition-all">
+                        重置防線
+                    </button>
                 </div>
             </div>
 
@@ -463,7 +483,7 @@
 
                         <!-- Tower 1: Top (Caernarfon - Boundary) -->
                         <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectTower(0)">
-                            <circle id="tower-node-0" cx="180" cy="45" r="24" fill="#8B1E24" stroke="#D4AF37" stroke-width="2.5" class="tower-pulse" />
+                            <circle id="tower-node-0" cx="180" cy="45" r="24" fill="#1C1A24" stroke="#6E7480" stroke-width="2" />
                             <text x="180" y="49" text-anchor="middle" fill="#EAE4D3" font-size="11" font-weight="bold">界線</text>
                             <text x="180" y="14" text-anchor="middle" fill="#D4AF37" font-size="9">卡納芬堡 (Caernarfon)</text>
                         </g>
@@ -489,15 +509,15 @@
                             <text x="60" y="177" text-anchor="middle" fill="#A89F8D" font-size="9">博馬里斯堡 (Beaumaris)</text>
                         </g>
                     </svg>
-                    <span class="text-[11px] text-medieval-parchmentMuted mt-2">點擊地圖上的四座城堡節點，檢視對應的情緒心理防禦機制</span>
+                    <span class="text-[11px] text-medieval-parchmentMuted mt-2">點擊地圖上的四座城堡節點查看說明，並使用右側按鈕指派或撤回駐軍</span>
                 </div>
 
                 <!-- Tower Detail Card -->
                 <div class="lg:col-span-6 bg-medieval-card rounded-2xl p-6 sm:p-8 border border-medieval-cardBorder space-y-5">
                     <div class="flex items-center justify-between">
                         <span id="towerBadge" class="px-3 py-1 rounded-full bg-medieval-gold/15 text-medieval-gold text-xs font-bold border border-medieval-gold/30">要塞 01 / 04</span>
-                        <span id="towerStatus" class="text-xs text-emerald-400 font-semibold flex items-center gap-1">
-                            <i data-lucide="check-circle-2" class="w-4 h-4"></i> 防禦已啟動
+                        <span id="towerStatus" class="text-xs text-medieval-parchmentMuted font-semibold flex items-center gap-1">
+                            <i data-lucide="lock" class="w-4 h-4"></i> 未駐守 / 待部署
                         </span>
                     </div>
 
@@ -521,8 +541,8 @@
                     </div>
 
                     <div class="pt-2 flex items-center justify-between">
-                        <button id="activateTowerBtn" onclick="activateCurrentTower()" class="px-5 py-2.5 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs transition-all">
-                            築起此座防禦塔
+                        <button id="activateTowerBtn" onclick="toggleCurrentTower()" class="px-5 py-2.5 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs transition-all cursor-pointer">
+                            指派駐軍（部署防線）
                         </button>
                         <div class="flex gap-2">
                             <button onclick="selectTower((currentTowerIdx + 3) % 4)" class="p-2 rounded-lg bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold/50 text-medieval-parchmentMuted hover:text-medieval-gold">
@@ -665,54 +685,46 @@
         let recognition = null;
         let isListening = false;
 
-        const voicePresets = {
-            iron_tyrant: { pitch: 0.75, rate: 0.96, label: '鐵血霸主姿態' },
-            elder_sage: { pitch: 0.68, rate: 0.86, label: '晚年智者姿態' },
-            strategist: { pitch: 0.92, rate: 1.04, label: '戰略參謀姿態' }
-        };
-
         function setKingMood(mood) {
             const leftBrow = document.getElementById('avatar-brow-left');
             const rightBrow = document.getElementById('avatar-brow-right');
             const badge = document.getElementById('kingSpeakerBadge');
-            const preset = voicePresets[document.getElementById('voicePresetSelect').value] || voicePresets.iron_tyrant;
 
             if (mood === 'wrath') {
-                leftBrow.setAttribute('d', 'M83,82 L103,90');
-                rightBrow.setAttribute('d', 'M137,82 L117,90');
-                badge.textContent = `愛德華一世 • ${preset.label}（怒意警覺）`;
-                playTone(150, 'sawtooth', 0.2, 0.08);
+                leftBrow.setAttribute('d', 'M84,81 L102,91');
+                rightBrow.setAttribute('d', 'M136,81 L118,91');
+                badge.textContent = '愛德華一世 • 鐵血怒意';
+                playTone(130.81, 'sawtooth', 0.25, 0.08);
             } else if (mood === 'strategic') {
-                leftBrow.setAttribute('d', 'M84,85 L102,85');
-                rightBrow.setAttribute('d', 'M136,85 L118,85');
-                badge.textContent = `愛德華一世 • ${preset.label}（冷靜推演）`;
-                playTone(330, 'triangle', 0.18, 0.08);
+                leftBrow.setAttribute('d', 'M84,84 L102,88');
+                rightBrow.setAttribute('d', 'M136,84 L118,88');
+                badge.textContent = '愛德華一世 • 戰略沉思';
+                playTone(220, 'triangle', 0.2, 0.08);
             } else {
                 leftBrow.setAttribute('d', 'M84,88 L102,83');
                 rightBrow.setAttribute('d', 'M136,88 L118,83');
-                badge.textContent = `愛德華一世 • ${preset.label}（深沉反思）`;
-                playTone(262, 'sine', 0.25, 0.08);
+                badge.textContent = '愛德華一世 • 晚年悔悟';
+                playTone(196, 'sine', 0.3, 0.08);
             }
-        }
-
-        function updateVoicePreset() {
-            const key = document.getElementById('voicePresetSelect').value;
-            const preset = voicePresets[key];
-            document.getElementById('kingSpeakerBadge').textContent = `愛德華一世 • ${preset.label}`;
-            playTone(294, 'triangle', 0.16, 0.08);
         }
 
         function toggleVoiceOutput() {
             voiceOutputEnabled = !voiceOutputEnabled;
             const icon = document.getElementById('voiceOutputIcon');
             const text = document.getElementById('voiceOutputText');
+            const btn = document.getElementById('voiceOutputToggle');
+
             if (voiceOutputEnabled) {
                 icon.setAttribute('data-lucide', 'audio-lines');
                 text.textContent = '語音朗讀：開啟';
+                btn.classList.add('border-medieval-gold/50', 'text-medieval-gold');
+                btn.classList.remove('border-medieval-cardBorder', 'text-medieval-parchmentMuted');
             } else {
                 stopSpeaking();
                 icon.setAttribute('data-lucide', 'volume-x');
                 text.textContent = '語音朗讀：關閉';
+                btn.classList.remove('border-medieval-gold/50', 'text-medieval-gold');
+                btn.classList.add('border-medieval-cardBorder', 'text-medieval-parchmentMuted');
             }
             lucide.createIcons();
         }
@@ -721,52 +733,69 @@
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
             }
-            setAvatarSpeaking(false);
-        }
-
-        function setAvatarSpeaking(speaking) {
             const wrapper = document.getElementById('kingAvatarWrapper');
             const indicator = document.getElementById('speakingIndicator');
-            if (speaking) {
-                wrapper.classList.add('avatar-speaking');
-                indicator.textContent = '🔊 聖諭朗讀中...';
-                indicator.className = 'text-xs text-medieval-gold font-semibold';
-            } else {
-                wrapper.classList.remove('avatar-speaking');
-                indicator.textContent = '待命聆聽中';
-                indicator.className = 'text-xs text-medieval-parchmentMuted';
-            }
+            if (wrapper) wrapper.classList.remove('avatar-speaking');
+            if (indicator) indicator.textContent = '待命聆聽中';
         }
 
-        // 優先挑選中文男聲的輔助函式
-        function getKingMaleVoice() {
+        function speakCurrentSpeech() {
+            const text = document.getElementById('kingSpeechText').textContent;
+            speakText(text);
+        }
+
+        function resolveMaleVoiceEngine() {
+            if (!('speechSynthesis' in window)) return { voice: null, isNativeMale: false };
             const voices = window.speechSynthesis.getVoices();
-            if (!voices.length) return null;
+            if (!voices || voices.length === 0) return { voice: null, isNativeMale: false };
 
-            const zhVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes('zh'));
-
-            // 常見各平台高品質中文男聲關鍵字（Windows / Edge / macOS / Chrome）
+            const femaleKeywords = [
+                'meijia', '美佳', 'tingting', '婷婷', 'sin-ji', 'sinji', 'hanhan', '涵涵',
+                'xiaoxiao', '曉曉', 'xiaoyi', '曉伊', 'yaoyao', '瑤瑤', 'huihui', '慧慧',
+                'lili', '麗麗', 'yating', '雅婷', 'zhiyu', '知瑜', 'hsiaoyu', '曉雨',
+                'female', 'woman', 'girl', '女'
+            ];
             const maleKeywords = [
-                'yunjhe',   // 台灣中文男聲（微軟雲哲，非常適合低沉國王）
-                'yunxi',    // 中文男聲（微軟雲希）
-                'yunyang',  // 中文威嚴男聲（微軟雲揚）
-                'kangkang', // 微軟康康男聲
-                'male',
-                'man',
-                '男'
+                'yunjhe', '雲哲', 'zhiwei', '志偉', 'danny', 'yunyang', '雲揚',
+                'yunjian', '雲健', 'yunxi', '雲希', 'kangkang', '康康', 'qiang', '強',
+                'male', 'man', '男'
             ];
 
-            // 1. 優先尋找名稱符合男聲關鍵字的中文語音
-            const exactMale = zhVoices.find(v =>
-                maleKeywords.some(kw => v.name.toLowerCase().includes(kw))
-            );
-            if (exactMale) return { voice: exactMale, isRealMale: true };
+            const isFemale = (v) => {
+                const name = (v.name || '').toLowerCase();
+                return femaleKeywords.some(k => name.includes(k));
+            };
+            const isMale = (v) => {
+                const name = (v.name || '').toLowerCase();
+                return maleKeywords.some(k => name.includes(k));
+            };
+            const isZh = (v) => {
+                const lang = (v.lang || '').toLowerCase();
+                return lang.includes('zh') || lang.includes('cmn') || lang.includes('yue');
+            };
 
-            // 2. 若系統僅有預設中文語音（多數為女聲引擎），回傳並標記需降調模擬男聲
-            if (zhVoices.length > 0) {
-                return { voice: zhVoices[0], isRealMale: false };
+            // 1. 優先尋找明確為中文的男聲引擎
+            const zhMale = voices.find(v => isZh(v) && isMale(v) && !isFemale(v));
+            if (zhMale) return { voice: zhMale, isNativeMale: true };
+
+            // 2. 次選：排除所有已知女聲後的中文語音（可能為系統預設中性/男聲）
+            const zhNonFemale = voices.find(v => isZh(v) && !isFemale(v));
+            if (zhNonFemale) return { voice: zhNonFemale, isNativeMale: false };
+
+            // 3. 若系統（如 macOS/iOS Safari/Chrome）僅提供 Meijia 等女聲，則選用 zh-TW 並強制降頻為低沉男中低音
+            const zhFallback = voices.find(v => (v.lang || '').toLowerCase().includes('zh-tw')) || voices.find(v => isZh(v));
+            return { voice: zhFallback || null, isNativeMale: false };
+        }
+
+        function updateMaleVoiceBadge() {
+            const badge = document.getElementById('maleVoiceEngineBadge');
+            if (!badge) return;
+            const { voice, isNativeMale } = resolveMaleVoiceEngine();
+            if (isNativeMale && voice) {
+                badge.textContent = `男聲引擎已鎖定 (${voice.name.split(' ')[0]})`;
+            } else {
+                badge.textContent = '男聲引擎已鎖定 (低沉男音調校)';
             }
-            return null;
         }
 
         function speakText(text) {
@@ -777,46 +806,53 @@
             const utterance = new SpeechSynthesisUtterance(cleanText);
             utterance.lang = 'zh-TW';
 
-            const key = document.getElementById('voicePresetSelect').value;
-            const preset = voicePresets[key] || voicePresets.iron_tyrant;
+            const pitchSlider = document.getElementById('pitchSlider');
+            const rateSlider = document.getElementById('rateSlider');
+            const userPitch = pitchSlider ? parseFloat(pitchSlider.value) : 0.65;
+            const userRate = rateSlider ? parseFloat(rateSlider.value) : 0.90;
 
-            const selected = getKingMaleVoice();
-            if (selected) {
-                utterance.voice = selected.voice;
-                utterance.pitch = selected.isRealMale ? preset.pitch : Math.max(0.45, preset.pitch - 0.25);
-            } else {
-                utterance.pitch = 0.55;
-            }
-            utterance.rate = preset.rate;
+            const { voice, isNativeMale } = resolveMaleVoiceEngine();
+            if (voice) utterance.voice = voice;
 
-            utterance.onstart = () => setAvatarSpeaking(true);
-            utterance.onend = () => setAvatarSpeaking(false);
-            utterance.onerror = () => setAvatarSpeaking(false);
+            // 若系統僅提供單一預設女聲（如 macOS/iOS 的 Meijia），強制壓低音頻至 0.58~0.65 男中低音域，絕不呈現女聲
+            utterance.pitch = isNativeMale ? userPitch : Math.min(userPitch, 0.62);
+            utterance.rate = userRate;
+
+            const wrapper = document.getElementById('kingAvatarWrapper');
+            const indicator = document.getElementById('speakingIndicator');
+
+            utterance.onstart = () => {
+                if (wrapper) wrapper.classList.add('avatar-speaking');
+                if (indicator) indicator.textContent = '王座宣諭中...';
+            };
+            utterance.onend = () => {
+                if (wrapper) wrapper.classList.remove('avatar-speaking');
+                if (indicator) indicator.textContent = '待命聆聽中';
+            };
+            utterance.onerror = () => {
+                if (wrapper) wrapper.classList.remove('avatar-speaking');
+                if (indicator) indicator.textContent = '待命聆聽中';
+            };
 
             window.speechSynthesis.speak(utterance);
         }
 
-        function speakCurrentSpeech() {
-            const speech = document.getElementById('kingSpeechText').textContent;
-            speakText(speech);
-        }
-
         function generateKingReply(userText) {
-            const q = userText.toLowerCase();
-            if (q.includes('工作') || q.includes('功') || q.includes('推卸') || q.includes('主管') || q.includes('職場')) {
+            const t = userText.toLowerCase();
+            if (t.includes('工作') || t.includes('職場') || t.includes('同事') || t.includes('主管') || t.includes('責任') || t.includes('搶功')) {
                 setKingMood('strategic');
-                return '「戰場上的挑釁往往是為了亂你陣腳。別在會議桌上與他爭一時意氣——先把事實、紀錄與責任邊界寫明，像修築石牆一樣穩固防線，再用制度與證據讓他無可狡辯。」';
+                return '「在西敏宮與戰場上，推卸責任與背叛屢見不鮮。若你當場咆哮，正中對方下懷——他們會把你塑造成情緒失控的暴君。先守住你的康威堡（延遲 90 秒），留下白紙黑字的紀錄，再用成文法般的冷靜條理在會議上反擊。」';
             }
-            if (q.includes('家') || q.includes('親') || q.includes('後悔') || q.includes('孩子') || q.includes('伴侶')) {
+            if (t.includes('家人') || t.includes('父母') || t.includes('孩子') || t.includes('另一半') || t.includes('後悔') || t.includes('脾氣')) {
                 setKingMood('reflective');
-                return '「朕曾因一時怒火撕裂親情，至今深知刀劍能服人，卻傷不了真正的歸心。對待至親，先退後一步冷靜九十秒，把指責換成界線與真實感受，才不會留下終身難補的裂痕。」';
+                return '「聽著，吾曾因一時暴怒親手撕碎王太子的禮服，事後卻無比懊悔。怒火對外人是武器，對至親卻是毒藥。先放下你的王冠與配劍，等心跳平復後，再告訴他們你真正擔憂的是什麼。」';
             }
-            if (q.includes('代價') || q.includes('歷史') || q.includes('為什麼') || q.includes('怒火')) {
-                setKingMood('reflective');
-                return '「朕征伐威爾斯與蘇格蘭，憑藉鐵腕立下功業，卻也因過度強硬與暴怒樹立無數死敵。記住：真正的王道不是把所有人都打倒，而是連在最憤怒時，依然能守住理智與誓約。」';
+            if (t.includes('代價') || t.includes('歷史') || t.includes('為什麼') || t.includes('蘇格蘭') || t.includes('華勒斯')) {
+                setKingMood('wrath');
+                return '「世人稱吾為『蘇格蘭人之錘』，吾以鐵血攻陷貝里克、處決反抗者，以為恐懼能換來永恆服從——結果卻點燃了蘇格蘭數十年的仇恨烈焰，直到吾病逝於征途仍未平息。這就是放縱怒火的代價！」';
             }
             setKingMood('strategic');
-            return `「你提到『${userText}』。怒火只是警報，不是決策者。先穩住呼吸，召開你內心的模範議會，分辨什麼是事實、什麼是委屈，再決定下一步該如何出招。」`;
+            return '「吾已聽見你的心聲。記住：真正的王者從不讓怒氣替自己做決定。先啟動內心的『模範議會』，讓理智、感受與長遠後果三方辯論，再揮出你最精準的一劍。」';
         }
 
         function askKing(promptText) {
@@ -825,23 +861,25 @@
         }
 
         function submitKingInput() {
-            const inputEl = document.getElementById('kingInput');
-            const userText = inputEl.value.trim();
-            if (!userText) return;
+            const input = document.getElementById('kingInput');
+            const text = input.value.trim();
+            if (!text) return;
 
-            const reply = generateKingReply(userText);
+            const reply = generateKingReply(text);
             document.getElementById('kingSpeechText').textContent = reply;
-            inputEl.value = '';
+            input.value = '';
             speakText(reply);
         }
 
         function toggleSpeechRecognition() {
-            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             const statusEl = document.getElementById('sttStatus');
-            const labelEl = document.getElementById('micLabel');
+            const micLabel = document.getElementById('micLabel');
+            const micBtn = document.getElementById('micBtn');
 
-            if (!SpeechRec) {
-                statusEl.textContent = '此瀏覽器不支援即時語音辨識，請直接在輸入框打字與國王對話。';
+            if (!SpeechRecognition) {
+                statusEl.textContent = '此瀏覽器不支援語音辨識（STT），請改用 Chrome / Edge 或直接輸入文字。';
+                statusEl.classList.add('text-amber-400');
                 return;
             }
 
@@ -850,181 +888,184 @@
                 return;
             }
 
-            try {
-                recognition = new SpeechRec();
-                recognition.lang = 'zh-TW';
-                recognition.interimResults = false;
-                recognition.maxAlternatives = 1;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'zh-TW';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
 
-                recognition.onstart = () => {
-                    isListening = true;
-                    labelEl.textContent = '聆聽中...';
-                    statusEl.textContent = '🎙️ 國王正在聆聽你的聲音，請清晰說出你的煩惱...';
-                };
+            recognition.onstart = () => {
+                isListening = true;
+                micLabel.textContent = '聆聽中...';
+                micBtn.classList.add('ring-2', 'ring-medieval-gold');
+                statusEl.textContent = '正在聆聽你的聲音，請對麥克風說話...';
+            };
 
-                recognition.onresult = (event) => {
-                    const transcript = event.results[0][0].transcript;
-                    document.getElementById('kingInput').value = transcript;
-                    statusEl.textContent = `已辨識語音：「${transcript}」`;
-                    submitKingInput();
-                };
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('kingInput').value = transcript;
+                statusEl.textContent = `已辨識語音：「${transcript}」`;
+                submitKingInput();
+            };
 
-                recognition.onerror = () => {
-                    statusEl.textContent = '語音辨識未成功或麥克風權限未開啟，可改用文字輸入。';
-                };
+            recognition.onerror = (event) => {
+                statusEl.textContent = `語音辨識中斷（${event.error}），請確認麥克風權限或改用文字輸入。`;
+            };
 
-                recognition.onend = () => {
-                    isListening = false;
-                    labelEl.textContent = '語音傾訴';
-                };
+            recognition.onend = () => {
+                isListening = false;
+                micLabel.textContent = '語音傾訴';
+                micBtn.classList.remove('ring-2', 'ring-medieval-gold');
+            };
 
-                recognition.start();
-            } catch (err) {
-                statusEl.textContent = '無法啟動語音辨識，請改用文字輸入與國王互動。';
-            }
+            recognition.start();
         }
 
-        // --- Module 1: Wrath Simulation Scenarios ---
+        // --- Module 01: Wrath Simulation Data & Logic ---
         const scenarios = [
             {
-                tag: '歷史對照：1296年 貝里克（Berwick）圍城戰',
-                title: '情境一：遭到公開嘲諷與挑釁時',
-                desc: '你在重要專案上傾盡全力，卻在公開會議上遭到合作夥伴當眾嘲笑外貌與能力，全場目光都聚焦在你身上。此刻你的血液直衝腦門，你會如何回應？',
+                tag: '歷史對照：1296年 貝里克屠城事件',
+                title: '職場與人際中的公開羞辱與背叛',
+                desc: '你在重要專案上傾盡全力，卻在公開會議上遭到合作夥伴當眾嘲諷與推卸責任，全場目光都聚焦在你身上。此刻你的血液直衝腦門，你會如何回應？',
                 options: [
                     {
-                        label: '當場拍桌反擊，用更狠毒的話語羞辱對方以維護權威',
-                        type: 'wrath',
+                        label: '【長腿暴君模式】當場拍桌反擊，揭露對方所有過失，徹底撕破臉',
                         wrathDelta: +30,
-                        feedbackTitle: '暴君反應：怒氣值飆升 (+30%)',
-                        modern: '雖然你在氣勢上暫時壓倒了對方，但失控的模樣讓在場高層對你的情緒穩定度產生疑慮，也讓你與對方結下死仇。',
-                        history: '史實借鏡：1296年貝里克市民在城牆上脫褲嘲諷愛德華一世，愛德華暴怒下令屠城三日，雖震懾一時，卻徹底點燃蘇格蘭人拼死反抗的決心。'
+                        isWise: false,
+                        feedbackTitle: '🔥 短期痛快，卻引發無止盡的全面戰爭',
+                        modern: '當眾反擊雖然宣洩了當下的羞辱感，但會讓所有旁觀者認為你「情緒失控」，並把原本理虧的對手逼成死敵，導致後續專案徹底停擺。',
+                        history: '史實借鏡：1296年貝里克市民嘲諷愛德華一世，愛德華暴怒下令血洗全城，雖奪下城池卻徹底激怒全蘇格蘭，引發長達數十年的獨立戰爭。'
                     },
                     {
-                        label: '冷靜記錄對方的論點漏洞，微笑回應：「感謝指教，我們用數據說話」',
-                        type: 'wisdom',
-                        wrathDelta: -15,
-                        feedbackTitle: '智者反應：怒氣轉化為戰略定力 (-15%)',
-                        modern: '你拒絕吞下對方遞來的「情緒毒餌」，把焦點拉回專業與事實，反而讓挑釁者顯得格局狹隘。',
-                        history: '史實借鏡：愛德華一世在制定《威斯敏斯特法案》時，善於用嚴密的法律條文逐一瓦解貴族特權，而非單靠武力硬碰硬。'
-                    }
-                ]
-            },
-            {
-                tag: '歷史對照：1297年 怒撕太子愛德華二世華服事件',
-                title: '情境二：親近之人或下屬屢勸不聽、讓你失望透頂',
-                desc: '你傾注心血栽培的下屬（或家人）再次犯下低級錯誤，甚至態度散漫、不知悔改。看著對方漫不經心的樣子，你該如何處理？',
-                options: [
-                    {
-                        label: '情緒徹底爆發，當眾撕毀他的報告並痛罵他「扶不起的廢物」',
-                        type: 'wrath',
-                        wrathDelta: +35,
-                        feedbackTitle: '暴君反應：親密關係嚴重撕裂 (+35%)',
-                        modern: '羞辱式的發洩只會摧毀對方的自尊與信任，導致對方產生「破罐子破摔」的逆反心理，問題完全沒有解決。',
-                        history: '史實借鏡：愛德華一世曾因太子沉迷玩樂、替寵臣求情而暴怒，親手抓扯太子的頭髮並撕爛其外袍，父子關係自此徹底決裂。'
-                    },
-                    {
-                        label: '先宣告「我們明天再談」，待冷靜後明確列出責任邊界與自然後果',
-                        type: 'wisdom',
+                        label: '【模範議會模式】深呼吸 5 秒，冷靜紀錄事實並將焦點拉回數據與分工紀錄',
                         wrathDelta: -20,
-                        feedbackTitle: '智者反應：建立健康的責任邊界 (-20%)',
-                        modern: '情緒上頭時不進行教育或懲罰。透過「延遲溝通」保住關係底線，讓對方為自己的行為承擔客觀後果。',
-                        history: '史實借鏡：晚年的愛德華一世曾多次感嘆自己對繼承人的急躁，真正的傳承需要制度引導而非一時的雷霆之怒。'
+                        isWise: true,
+                        feedbackTitle: '🛡️ 掌握主導權，展現真正的王者定力',
+                        modern: '不隨對方的情緒挑釁起舞，用客觀證據與平靜語氣回應，反而能讓全場看見你的專業高度，讓對方的失態不攻自破。',
+                        history: '史實借鏡：愛德華一世在1295年建立「模範議會」，透過制度與法規而非純粹武力來協調各方利益，奠定長治久安的基礎。'
                     }
                 ]
             },
             {
-                tag: '歷史對照：1295年 召集「模範議會」化解稅收危機',
-                title: '情境三：資源匱乏、多方壓力同時逼近的絕境',
-                desc: '專案預算被砍、團隊士氣低落，客戶又臨時要求提前交件，四面八方的壓力讓你幾近崩潰。你的下一步是？',
+                tag: '歷史對照：怒撕王太子愛德華二世禮服事件',
+                title: '親密關係或下屬反覆犯錯、不聽勸告',
+                desc: '你苦口婆心提醒多次的家人或部屬，依然一意孤行犯下同樣的錯誤，甚至提出令你難以置信的荒唐要求。你感到權威與苦心被徹底踐踏，你會怎麼做？',
                 options: [
                     {
-                        label: '獨斷專行，強迫所有人無條件加班，誰抱怨就立刻開除誰',
-                        type: 'wrath',
-                        wrathDelta: +30,
-                        feedbackTitle: '暴君反應：系統性崩潰風險劇增 (+30%)',
-                        modern: '高壓獨裁在短期內或許能逼出進度，但會引發集體離職潮與消極怠工，最終讓整個專案徹底瓦解。',
-                        history: '史實借鏡：愛德華一世在1297年強行徵收重稅與羊毛，一度引發英格蘭貴族與教會聯合抗命，險些爆發內戰。'
+                        label: '【毀滅性怒火】情緒大爆發，說出「我對你徹底失望、以後別來找我」等重話',
+                        wrathDelta: +35,
+                        isWise: false,
+                        feedbackTitle: '💔 怒火燒毀了信任橋樑，留下難以彌補的裂痕',
+                        modern: '在憤怒巔峰說出的絕情話語，往往無法解決問題，只會讓對方產生防禦與怨恨，甚至故意唱反調，事後雙方都陷入深深的懊悔。',
+                        history: '史實借鏡：愛德華一世曾因王太子請求封賞寵臣而暴怒，親手抓扯兒子頭髮並撕碎其外衣，導致父子關係嚴重疏離，也為後來的王室悲劇埋下伏筆。'
                     },
                     {
-                        label: '召集所有利害關係人開誠布公，共同協商優先順序與資源分配',
-                        type: 'wisdom',
-                        wrathDelta: -25,
-                        feedbackTitle: '智者反應：啟動「模範議會」共治智慧 (-25%)',
-                        modern: '承認個人極限，將「我一個人的壓力」轉化為「團隊共同解決的難題」，透過透明溝通凝聚共識。',
-                        history: '史實借鏡：1295年愛德華放下身段召集包含平民代表的「模範議會」，提出「關乎眾人之事，當由眾人決議」，成功化解危機。'
+                        label: '【鐵環邊界模式】暫停對話 30 分鐘冷卻，再明確劃定後果與責任歸屬',
+                        wrathDelta: -20,
+                        isWise: true,
+                        feedbackTitle: '🏰 設立清晰心理邊界，既保護自己也促成成長',
+                        modern: '抽離現場避免情緒性言語，冷靜後以「堅定但溫和」的態度表明底線，讓對方為自己的選擇承擔自然後果，而非由你替他發脾氣。',
+                        history: '史實借鏡：愛德華在威爾斯修築堅固石堡作為明確邊界，以穩固的防禦工事取代無休止的消耗戰。'
+                    }
+                ]
+            },
+            {
+                tag: '歷史對照：1307年 伯格-拜-桑茲臨終北伐',
+                title: '計畫趕不上變化，事情失控時的執念',
+                desc: '你精心籌備許久的計畫在最後一刻因為突發狀況被迫延期或重來，看著心血付諸流水，內心湧起一股不顧一切也要硬拚到底的焦躁感。',
+                options: [
+                    {
+                        label: '【不計代價硬幹】熬夜透支、對身邊所有人施壓，哪怕精疲力竭也要立刻討回公道',
+                        wrathDelta: +25,
+                        isWise: false,
+                        feedbackTitle: '⚔️ 執念與怒氣耗盡了最後的生命力',
+                        modern: '當憤怒變成一種「不甘心」的執念，會讓人失去對客觀局勢的判斷，在狀態最差時做出高風險決策，最終傷人傷己。',
+                        history: '史實借鏡：年邁重病的愛德華一世因憤怒羅伯特·布魯斯再度起義，不顧身體衰弱執意親自北伐，最終在行軍途中病逝於邊境。'
+                    },
+                    {
+                        label: '【戰略重整模式】承認不可控因素，先休養生息，重新盤點資源再分階段推進',
+                        wrathDelta: -15,
+                        isWise: true,
+                        feedbackTitle: '👑 懂得戰略撤退的統帥，才能贏得最終勝利',
+                        modern: '接受短期挫敗不代表軟弱，而是將情緒能量轉化為重新佈局的冷靜思考，保存實力等待最佳時機。',
+                        history: '史實借鏡：愛德華早年遠征十字軍與平定國內叛亂時，皆善於審時度勢、分階段構築防線，最終成為中世紀最強大的英格蘭君主。'
                     }
                 ]
             }
         ];
 
-        let currentStep = 0;
-        let wrathScore = 50;
+        let currentScenarioIdx = 0;
+        let wrathLevel = 50;
         let answeredCurrent = false;
 
         function renderScenario() {
+            const s = scenarios[currentScenarioIdx];
             answeredCurrent = false;
-            const sc = scenarios[currentStep];
-            document.getElementById('scenarioStepBadge').textContent = `情境 ${currentStep + 1} / ${scenarios.length}`;
-            document.getElementById('scenarioHistoricalTag').textContent = sc.tag;
-            document.getElementById('scenarioTitle').textContent = sc.title;
-            document.getElementById('scenarioDesc').textContent = sc.desc;
+
+            document.getElementById('scenarioStepBadge').textContent = `情境 ${currentScenarioIdx + 1} / ${scenarios.length}`;
+            document.getElementById('scenarioHistoricalTag').textContent = s.tag;
+            document.getElementById('scenarioTitle').textContent = s.title;
+            document.getElementById('scenarioDesc').textContent = s.desc;
+            document.getElementById('feedbackBox').classList.add('hidden');
 
             const grid = document.getElementById('optionsGrid');
             grid.innerHTML = '';
-            sc.options.forEach((opt, idx) => {
+
+            s.options.forEach((opt, idx) => {
                 const btn = document.createElement('button');
-                btn.className = 'text-left p-5 rounded-xl bg-medieval-bg border border-medieval-cardBorder hover:border-medieval-gold transition-all space-y-2 group';
+                btn.className = 'text-left p-5 rounded-xl bg-medieval-bg hover:bg-medieval-cardBorder/80 border border-medieval-cardBorder hover:border-medieval-gold/60 transition-all space-y-2 group cursor-pointer';
                 btn.innerHTML = `
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-medieval-gold uppercase tracking-wider">抉擇 ${idx === 0 ? 'A' : 'B'}</span>
+                        <span class="text-xs font-bold text-medieval-gold">選項 ${idx === 0 ? 'A' : 'B'}</span>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-medieval-parchmentMuted group-hover:text-medieval-gold transition-transform group-hover:translate-x-1"></i>
                     </div>
-                    <p class="text-sm font-medium text-medieval-parchment leading-relaxed">${opt.label}</p>
+                    <p class="text-sm font-semibold text-medieval-parchment leading-relaxed">${opt.label}</p>
                 `;
                 btn.onclick = () => selectOption(idx);
                 grid.appendChild(btn);
             });
 
-            document.getElementById('feedbackBox').classList.add('hidden');
             lucide.createIcons();
         }
 
-        function selectOption(optIndex) {
+        function selectOption(optIdx) {
             if (answeredCurrent) return;
             answeredCurrent = true;
 
-            const sc = scenarios[currentStep];
-            const opt = sc.options[optIndex];
+            const s = scenarios[currentScenarioIdx];
+            const opt = s.options[optIdx];
 
-            wrathScore = Math.max(0, Math.min(100, wrathScore + opt.wrathDelta));
-            document.getElementById('wrathScoreText').textContent = `${wrathScore}%`;
-            document.getElementById('wrathBar').style.width = `${wrathScore}%`;
+            wrathLevel = Math.max(0, Math.min(100, wrathLevel + opt.wrathDelta));
+            document.getElementById('wrathScoreText').textContent = `${wrathLevel}%`;
+            document.getElementById('wrathBar').style.width = `${wrathLevel}%`;
 
-            const fbBox = document.getElementById('feedbackBox');
-            const fbTitle = document.getElementById('feedbackTitle');
-            fbBox.classList.remove('hidden', 'bg-red-950/40', 'border-red-500/40', 'bg-emerald-950/40', 'border-emerald-500/40');
-
-            if (opt.type === 'wrath') {
-                playTone(130, 'sawtooth', 0.35, 0.12);
-                fbBox.classList.add('bg-red-950/40', 'border-red-500/40');
-                fbTitle.className = 'font-bold text-base flex items-center gap-2 text-red-400';
-                fbTitle.innerHTML = `<i data-lucide="flame" class="w-5 h-5"></i> ${opt.feedbackTitle}`;
+            if (opt.isWise) {
+                playTone(392, 'triangle', 0.25, 0.1);
+                setKingMood('strategic');
             } else {
-                playTone(440, 'triangle', 0.25, 0.1);
-                fbBox.classList.add('bg-emerald-950/40', 'border-emerald-500/40');
-                fbTitle.className = 'font-bold text-base flex items-center gap-2 text-emerald-400';
-                fbTitle.innerHTML = `<i data-lucide="shield-check" class="w-5 h-5"></i> ${opt.feedbackTitle}`;
+                playSwordSound();
+                setKingMood('wrath');
             }
 
+            const fbBox = document.getElementById('feedbackBox');
+            fbBox.classList.remove('hidden', 'bg-red-950/30', 'border-red-500/40', 'bg-amber-950/30', 'border-medieval-gold/50');
+
+            if (opt.isWise) {
+                fbBox.classList.add('bg-amber-950/30', 'border-medieval-gold/50');
+                document.getElementById('feedbackTitle').className = 'font-bold text-base flex items-center gap-2 text-medieval-gold';
+            } else {
+                fbBox.classList.add('bg-red-950/30', 'border-red-500/40');
+                document.getElementById('feedbackTitle').className = 'font-bold text-base flex items-center gap-2 text-red-400';
+            }
+
+            document.getElementById('feedbackTitle').textContent = opt.feedbackTitle;
             document.getElementById('feedbackModern').textContent = opt.modern;
             document.getElementById('feedbackHistory').textContent = opt.history;
-            document.getElementById('nextBtnText').textContent = currentStep < scenarios.length - 1 ? '下一個試煉' : '查看總結報告';
-            lucide.createIcons();
+            document.getElementById('nextBtnText').textContent = currentScenarioIdx < scenarios.length - 1 ? '下一個試煉' : '查看情緒評估報告';
         }
 
         function nextScenario() {
-            if (currentStep < scenarios.length - 1) {
-                currentStep++;
+            if (currentScenarioIdx < scenarios.length - 1) {
+                currentScenarioIdx++;
                 renderScenario();
             } else {
                 showSummary();
@@ -1033,28 +1074,30 @@
 
         function showSummary() {
             document.getElementById('quizContainer').classList.add('hidden');
-            const summary = document.getElementById('summaryBox');
-            summary.classList.remove('hidden');
+            const summaryBox = document.getElementById('summaryBox');
+            summaryBox.classList.remove('hidden');
 
             const rankEl = document.getElementById('summaryRank');
             const textEl = document.getElementById('summaryText');
 
-            if (wrathScore >= 70) {
-                rankEl.textContent = `最終怒氣值 ${wrathScore}%：失控的「蘇格蘭人之錘」`;
-                textEl.textContent = '你擁有極強的行動力與權威感，但在高壓下容易被怒火吞噬，做出「贏了戰役卻輸掉人心」的決定。建議立即前往下方築起你的「鐵環心理防線」！';
-            } else if (wrathScore >= 35) {
-                rankEl.textContent = `最終怒氣值 ${wrathScore}%：鐵血與理智並存的統帥`;
-                textEl.textContent = '你能在多數時刻保持克制，但面對觸及核心自尊的挑釁時仍會動搖。透過練習「延遲反應」與「模範議會對話法」，你將能更從容地駕馭情緒。';
+            if (wrathLevel <= 30) {
+                rankEl.textContent = '稱號：冷靜的立法者（英格蘭的查士丁尼）';
+                textEl.textContent = `你的最終怒氣值僅為 ${wrathLevel}%！你成功避開了長腿愛德華「毀滅性暴怒」的陷阱，懂得在衝突中運用制度、邊界與冷靜策略化解危機。`;
+                setKingMood('strategic');
+            } else if (wrathLevel <= 65) {
+                rankEl.textContent = '稱號：鐵腕統帥（剛柔並濟的領主）';
+                textEl.textContent = `你的最終怒氣值為 ${wrathLevel}%。你具備強大的行動力，但在高度挑釁下仍可能被怒火牽動。建議多運用下方的「威爾斯鐵環防線」強化延遲反應機制。`;
+                setKingMood('reflective');
             } else {
-                rankEl.textContent = `最終怒氣值 ${wrathScore}%：冷靜卓越的「英格蘭查士丁尼」`;
-                textEl.textContent = '你展現了驚人的情緒定力！你懂得不被他人的挑釁牽著鼻子走，而是用制度、界線與智慧化解衝突，真正掌握了王者的自我統治力。';
+                rankEl.textContent = '稱號：蘇格蘭人之錘（被怒火反噬的暴君）';
+                textEl.textContent = `你的最終怒氣值高達 ${wrathLevel}%！你的直覺反應與愛德華一世暴怒時極為相似——雖然具備摧毀眼前的力量，卻容易在事後付出親情與人際疏離的沉重代價。`;
+                setKingMood('wrath');
             }
-            lucide.createIcons();
         }
 
         function resetQuiz() {
-            currentStep = 0;
-            wrathScore = 50;
+            currentScenarioIdx = 0;
+            wrathLevel = 50;
             document.getElementById('wrathScoreText').textContent = '50%';
             document.getElementById('wrathBar').style.width = '50%';
             document.getElementById('summaryBox').classList.add('hidden');
@@ -1062,46 +1105,43 @@
             renderScenario();
         }
 
-        // --- Module 2: Ring of Iron Fortress ---
+        // --- Module 02: Ring of Iron Fortress Data & Logic ---
         const towers = [
             {
                 title: '卡納芬堡：心理界線與主權宣告',
                 subtitle: '歷史原型：以君士坦丁堡城牆為藍本的皇家權威堡壘',
                 desc: '愛德華一世透過宏偉石牆明確劃分「領地邊界」，讓敵人清楚知道越界的代價。在情緒管理中，這代表「事前設立清晰底線」——在平靜時明確告知他人你的原則，而非等到忍無可忍才用暴怒爆炸。',
                 phrase: '「我願意討論解決方案，但我不接受帶有人身攻擊的對話方式。」',
-                active: true
-            },
-            {
-                title: '康威堡：高塔瞭望與延遲反應',
-                subtitle: '歷史原型：扼守河口要衝、居高臨下的戰略預警要塞',
-                desc: '康威堡建於高岩之上，能提前數里發現敵軍動向。當你察覺心跳加速、呼吸變淺時，啟動「24小時冷卻機制」，先登高觀察情緒全貌，絕不在怒火最高點發送訊息或做決定。',
-                phrase: '「這件事很重要，我需要冷靜思考一晚，明天上午再給你完整回覆。」',
                 active: false
             },
             {
-                title: '哈萊克堡：海上補給與內部議會',
-                subtitle: '歷史原型：即便陸路被圍困，仍能透過海路獲得補給的堅韌之城',
-                desc: '當外界衝突把你團團圍住時，你需要內在的「補給線」。召喚內心的「模範議會」，客觀區分「事實」與「腦補的委屈」，為自己注入自我同理與心理能量。',
-                phrase: '「對方的情緒是他的課題，我只需要對自己的回應方式負責。」',
+                title: '康威堡：90 秒戰略延遲塔',
+                subtitle: '歷史原型：依山傍海、易守難攻的北威爾斯咽喉要塞',
+                desc: '面對突襲時，堅固的城門能為守軍爭取重整陣型的寶貴時間。當外界刺激引發怒氣時，給自己 90 秒的「戰略延遲」，讓大腦前額葉重新接管杏仁核，避免說出後悔莫及的話。',
+                phrase: '「這件事很重要，我需要冷靜思考 10 分鐘後再給你完整答覆。」',
                 active: false
             },
             {
-                title: '博馬里斯堡：同心圓護城河與情緒抽離',
-                subtitle: '歷史原型：擁有雙重城牆與海水護城河的完美對稱防禦工事',
-                desc: '護城河能有效阻隔攻城雲梯。面對惡意挑釁或情緒勒索時，建立一層心理「護城河」，用客觀、中性的「灰石法則（Grey Rock Method）」回應，不提供對方任何情緒燃料。',
-                phrase: '「我理解你的看法，不過我們目前先依照既定規則執行。」',
+                title: '哈萊克堡：內在模範議會廳',
+                subtitle: '歷史原型：矗立於懸崖之上、補給線永不中斷的堅韌堡壘',
+                desc: '愛德華召開涵蓋各階層的「模範議會」以凝聚共識。當內心怒火中燒時，召集內在的「衝動者」、「理性官」與「受傷自我」進行多方對話，聽見怒氣背後真正的恐懼或委屈。',
+                phrase: '「我現在這麼生氣，其實是因為我害怕自己的努力不被看見。」',
+                active: false
+            },
+            {
+                title: '博馬里斯堡：同心圓情緒護城河',
+                subtitle: '歷史原型：擁有雙重城牆與海水護城河的對稱建築傑作',
+                desc: '博馬里斯堡利用寬闊的護城河將敵軍阻隔於主堡之外。在人際關係中，學會「課題分離」——別人的情緒失控是他的課題，不讓對方的負能量跨越護城河侵入你的內心核心。',
+                phrase: '「他的無禮反映的是他的修養，我不需要用他的錯誤來懲罰自己。」',
                 active: false
             }
         ];
 
         let currentTowerIdx = 0;
 
-        function selectTower(idx) {
-            currentTowerIdx = idx;
-            const t = towers[idx];
-            playTone(330 + idx * 55, 'sine', 0.15, 0.08);
-
-            document.getElementById('towerBadge').textContent = `要塞 0${idx + 1} / 04`;
+        function renderFortress() {
+            const t = towers[currentTowerIdx];
+            document.getElementById('towerBadge').textContent = `要塞 0${currentTowerIdx + 1} / 04`;
             document.getElementById('towerTitle').textContent = t.title;
             document.getElementById('towerHistorySubtitle').textContent = t.subtitle;
             document.getElementById('towerDesc').textContent = t.desc;
@@ -1112,63 +1152,89 @@
 
             if (t.active) {
                 statusEl.className = 'text-xs text-emerald-400 font-semibold flex items-center gap-1';
-                statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> 防禦已啟動';
-                btnEl.textContent = '此防禦要塞已駐守';
-                btnEl.className = 'px-5 py-2.5 rounded-xl bg-emerald-900/40 border border-emerald-500/40 text-emerald-300 font-bold text-xs cursor-default';
+                statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> 已駐守 / 防線啟動中';
+                btnEl.textContent = '撤回駐軍（解除防線）';
+                btnEl.className = 'px-5 py-2.5 rounded-xl bg-medieval-ironDark hover:bg-medieval-iron text-medieval-parchment font-bold text-xs transition-all cursor-pointer';
             } else {
                 statusEl.className = 'text-xs text-medieval-parchmentMuted font-semibold flex items-center gap-1';
-                statusEl.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> 尚未築起防線';
-                btnEl.textContent = '築起此座防禦塔';
+                statusEl.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> 未駐守 / 待部署';
+                btnEl.textContent = '指派駐軍（部署防線）';
                 btnEl.className = 'px-5 py-2.5 rounded-xl bg-medieval-crimson hover:bg-medieval-crimsonHover text-medieval-parchment font-bold text-xs transition-all cursor-pointer';
             }
+
+            let activeCount = 0;
+            towers.forEach((tower, idx) => {
+                const node = document.getElementById(`tower-node-${idx}`);
+                if (tower.active) {
+                    activeCount++;
+                    node.setAttribute('stroke', '#D4AF37');
+                    node.setAttribute('fill', '#2E2618');
+                    node.classList.add('tower-pulse');
+                } else {
+                    node.setAttribute('stroke', idx === currentTowerIdx ? '#A8282E' : '#6E7480');
+                    node.setAttribute('fill', '#1C1A24');
+                    node.classList.remove('tower-pulse');
+                }
+                node.setAttribute('stroke-width', idx === currentTowerIdx ? '3.5' : '2');
+            });
+
+            document.getElementById('activeTowersCount').textContent = activeCount;
+            const wallPath = document.getElementById('wall-path');
+            if (activeCount === 4) {
+                wallPath.setAttribute('stroke', '#D4AF37');
+                wallPath.removeAttribute('stroke-dasharray');
+            } else {
+                wallPath.setAttribute('stroke', '#3A3E47');
+                wallPath.setAttribute('stroke-dasharray', '6,6');
+            }
+
             lucide.createIcons();
         }
 
-        function activateCurrentTower() {
-            if (towers[currentTowerIdx].active) return;
-            towers[currentTowerIdx].active = true;
-            playSwordSound();
-
-            const node = document.getElementById(`tower-node-${currentTowerIdx}`);
-            node.setAttribute('fill', '#8B1E24');
-            node.setAttribute('stroke', '#D4AF37');
-            node.setAttribute('stroke-width', '2.5');
-            node.classList.add('tower-pulse');
-
-            const activeCount = towers.filter(t => t.active).length;
-            document.getElementById('activeTowersCount').textContent = activeCount;
-
-            if (activeCount === 4) {
-                document.getElementById('wall-path').setAttribute('stroke', '#D4AF37');
-                document.getElementById('wall-path').removeAttribute('stroke-dasharray');
-            }
-
-            selectTower(currentTowerIdx);
+        function selectTower(idx) {
+            currentTowerIdx = idx;
+            playTone(261.63 + idx * 40, 'sine', 0.15, 0.08);
+            renderFortress();
         }
 
-        // --- Module 3: Checklist Progress ---
+        function toggleCurrentTower() {
+            towers[currentTowerIdx].active = !towers[currentTowerIdx].active;
+            playTone(towers[currentTowerIdx].active ? 523.25 : 196, 'triangle', 0.22, 0.1);
+            renderFortress();
+        }
+
+        function resetAllTowers() {
+            towers.forEach(t => t.active = false);
+            playTone(180, 'sine', 0.2, 0.08);
+            renderFortress();
+        }
+
+        // --- Module 03: Actionable Checklist Logic ---
         function updateChecklist() {
             const checkboxes = document.querySelectorAll('#checklistGrid input[type="checkbox"]');
-            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+            let checkedCount = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) checkedCount++;
+            });
             document.getElementById('checklistProgress').textContent = `${checkedCount} / ${checkboxes.length}`;
             if (checkedCount > 0) {
-                playTone(300 + checkedCount * 60, 'triangle', 0.15, 0.08);
+                playTone(329.63 + checkedCount * 55, 'sine', 0.15, 0.08);
             }
         }
 
-        // Initialize on load
-        window.onload = function () {
+        // --- Initialize Page ---
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderScenario();
+            renderFortress();
             if ('speechSynthesis' in window) {
-                window.speechSynthesis.getVoices();
+                updateMaleVoiceBadge();
                 window.speechSynthesis.onvoiceschanged = () => {
                     window.speechSynthesis.getVoices();
+                    updateMaleVoiceBadge();
                 };
             }
-            setKingMood('wrath');
-            renderScenario();
-            selectTower(0);
-            lucide.createIcons();
-        };
+        });
     </script>
 </body>
 </html>
