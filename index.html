@@ -309,7 +309,6 @@
                             <span>呈奏聖上</span>
                         </button>
                     </div>
-                    <p id="sttStatus" class="text-[11px] text-medieval-parchmentMuted">提示：支援瀏覽器語音辨識（中文 zh-TW）與語音朗讀；已啟用男聲篩選並封鎖女聲備援。</p>
                 </div>
             </div>
         </section>
@@ -704,8 +703,7 @@
                     family: '「聽著，吾曾因一時暴怒親手撕碎王太子的禮服，事後卻無比懊悔。怒火對外人是武器，對至親卻是毒藥。先放下你的王冠與配劍，等心跳平復後，再告訴他們你真正擔憂的是什麼。」',
                     cost: '「世人稱吾為『蘇格蘭人之錘』，吾以鐵血攻陷貝里克、處決反抗者，以為恐懼能換來永恆服從——結果卻點燃了蘇格蘭數十年的仇恨烈焰，直到吾病逝於征途仍未平息。這就是放縱怒火的代價！」',
                     default: '「吾已聽見你的心聲。記住：真正的王者從不讓怒氣替自己做決定。先啟動內心的『模範議會』，讓理智、感受與長遠後果三方辯論，再揮出你最精準的一劍。」'
-                },
-                sttPrompt: '提示：支援瀏覽器語音辨識（中文 zh-TW）與語音朗讀；已啟用男聲篩選並封鎖女聲備援。'
+                }
             },
             en: {
                 moods: {
@@ -721,8 +719,7 @@
                     family: '"Listen well: in a fit of blind rage, I once tore my own son\'s robes to shreds, a deed I later deeply regretted. Fury may serve as a weapon against foes, but to your own blood it is poison. Lay down your crown and sword until your pulse settles, then speak of what truly troubles your heart."',
                     cost: '"Men call me the Hammer of the Scots. With iron and fire I took Berwick and struck down rebels, believing fear would forge eternal obedience. Instead, I kindled decades of vengeance that burned long after my dying breath. Such is the price of unbridled wrath."',
                     default: '"I have heard your words. Remember: a true sovereign never lets rage sign his decrees. Summon the Model Parliament within your mind—let reason, feeling, and foresight debate before you draw your sword."'
-                },
-                sttPrompt: 'Tip: Browser speech recognition (English en-GB) and strict male voice synthesis are enabled.'
+                }
             }
         };
 
@@ -743,7 +740,6 @@
             document.getElementById('kingSpeakerBadge').textContent = kingI18n[lang].moods[currentKingMood];
             document.getElementById('kingSpeechText').textContent = kingI18n[lang].speeches[currentSpeechKey];
             document.getElementById('speakingIndicator').textContent = kingI18n[lang].statusIdle;
-            document.getElementById('sttStatus').textContent = kingI18n[lang].sttPrompt;
             playTone(lang === 'en' ? 329.63 : 261.63, 'triangle', 0.15, 0.08);
         }
 
@@ -859,15 +855,7 @@
             window.speechSynthesis.cancel();
 
             const selectedVoice = getPreferredMaleVoice(currentKingLang);
-            const statusEl = document.getElementById('sttStatus');
-            if (!selectedVoice) {
-                if (statusEl) {
-                    statusEl.textContent = currentKingLang === 'en'
-                        ? 'No male English voice installed on this device.'
-                        : '此裝置目前沒有可用的中文男聲語音包（已封鎖女聲備援）。';
-                }
-                return;
-            }
+            if (!selectedVoice) return;
 
             const cleanText = text.replace(/[「」—•"]/g, ' ');
             const utterance = new SpeechSynthesisUtterance(cleanText);
@@ -934,15 +922,10 @@
 
         function toggleSpeechRecognition() {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            const statusEl = document.getElementById('sttStatus');
             const micLabel = document.getElementById('micLabel');
             const micBtn = document.getElementById('micBtn');
 
-            if (!SpeechRecognition) {
-                statusEl.textContent = '此瀏覽器不支援語音辨識（STT），請改用 Chrome / Edge 或直接輸入文字。';
-                statusEl.classList.add('text-amber-400');
-                return;
-            }
+            if (!SpeechRecognition) return;
 
             if (isListening && recognition) {
                 recognition.stop();
@@ -958,18 +941,12 @@
                 isListening = true;
                 micLabel.textContent = currentKingLang === 'en' ? 'Listening...' : '聆聽中...';
                 micBtn.classList.add('ring-2', 'ring-medieval-gold');
-                statusEl.textContent = currentKingLang === 'en' ? 'Listening to your voice...' : '正在聆聽你的聲音，請對麥克風說話...';
             };
 
             recognition.onresult = (event) => {
                 const transcript = event.results[0][0].transcript;
                 document.getElementById('kingInput').value = transcript;
-                statusEl.textContent = currentKingLang === 'en' ? `Heard: "${transcript}"` : `已辨識語音：「${transcript}」`;
                 submitKingInput();
-            };
-
-            recognition.onerror = (event) => {
-                statusEl.textContent = currentKingLang === 'en' ? `Speech recognition stopped (${event.error}).` : `語音辨識中斷（${event.error}），請確認麥克風權限或改用文字輸入。`;
             };
 
             recognition.onend = () => {
