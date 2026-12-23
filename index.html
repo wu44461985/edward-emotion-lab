@@ -161,6 +161,14 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center rounded-xl bg-medieval-bg border border-medieval-cardBorder p-0.5 text-xs font-bold">
+                        <button id="langZhBtn" onclick="setKingLanguage('zh')" class="px-3 py-1.5 rounded-lg bg-medieval-gold text-medieval-bg transition-all">
+                            中文
+                        </button>
+                        <button id="langEnBtn" onclick="setKingLanguage('en')" class="px-3 py-1.5 rounded-lg text-medieval-parchmentMuted hover:text-medieval-parchment transition-all">
+                            EN
+                        </button>
+                    </div>
                     <button id="voiceOutputToggle" onclick="toggleVoiceOutput()" class="px-3.5 py-2 rounded-xl bg-medieval-bg border border-medieval-gold/50 text-medieval-gold text-xs font-bold flex items-center gap-1.5 hover:bg-medieval-cardBorder transition-all">
                         <i id="voiceOutputIcon" data-lucide="audio-lines" class="w-4 h-4"></i>
                         <span id="voiceOutputText">語音朗讀：開啟</span>
@@ -277,7 +285,7 @@
                     <div class="space-y-2">
                         <span class="text-xs text-medieval-parchmentMuted font-medium block">快速向國王發問或傾訴：</span>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="askKing('工作上有人搶功又推卸責任，我快气炸了該怎麼辦？')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
+                            <button onclick="askKing('工作上有人搶功又推卸責任，我快氣炸了該怎麼辦？')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
                                 💼 職場被推卸責任快氣炸
                             </button>
                             <button onclick="askKing('家人一直不聽勸告，我忍不住發脾氣後又很後悔。')" class="px-3 py-1.5 rounded-lg bg-medieval-bg hover:bg-medieval-cardBorder border border-medieval-cardBorder text-xs text-medieval-parchment transition-all">
@@ -301,7 +309,7 @@
                             <span>呈奏聖上</span>
                         </button>
                     </div>
-                    <p id="sttStatus" class="text-[11px] text-medieval-parchmentMuted">提示：支援瀏覽器語音辨識（中文 zh-TW）與語音朗讀；若環境不支援麥克風，亦可直接輸入文字互動。</p>
+                    <p id="sttStatus" class="text-[11px] text-medieval-parchmentMuted">提示：支援瀏覽器語音辨識（中文 zh-TW）與語音朗讀；已啟用男聲篩選並封鎖女聲備援。</p>
                 </div>
             </div>
         </section>
@@ -673,12 +681,74 @@
             osc.stop(audioCtx.currentTime + 0.25);
         }
 
-        // --- Virtual Avatar & Voice System (TTS + STT) ---
+        // --- Virtual Avatar & Voice System (TTS + STT + Bilingual + Strict Male Voice) ---
         let voiceOutputEnabled = true;
         let recognition = null;
         let isListening = false;
+        let currentKingLang = 'zh';
+        let currentKingMood = 'wrath';
+        let currentSpeechKey = 'intro';
+
+        const kingI18n = {
+            zh: {
+                moods: {
+                    wrath: '愛德華一世 • 鐵血怒意',
+                    strategic: '愛德華一世 • 戰略沉思',
+                    reflective: '愛德華一世 • 晚年悔悟'
+                },
+                statusIdle: '待命聆聽中',
+                statusSpeaking: '王座宣諭中...',
+                speeches: {
+                    intro: '「吾乃金雀花王朝之王愛德華一世。怒火能摧毀城池，也能燒毀你最珍視的盟友與家人。把讓你憤怒的事說出來——讓我看看，你是想成為被怒火吞噬的野獸，還是懂得設防與立法的主宰？」',
+                    work: '「在西敏宮與戰場上，推卸責任與背叛屢見不鮮。若你當場咆哮，正中對方下懷——他們會把你塑造成情緒失控的暴君。先守住你的康威堡（延遲 90 秒），留下白紙黑字的紀錄，再用成文法般的冷靜條理在會議上反擊。」',
+                    family: '「聽著，吾曾因一時暴怒親手撕碎王太子的禮服，事後卻無比懊悔。怒火對外人是武器，對至親卻是毒藥。先放下你的王冠與配劍，等心跳平復後，再告訴他們你真正擔憂的是什麼。」',
+                    cost: '「世人稱吾為『蘇格蘭人之錘』，吾以鐵血攻陷貝里克、處決反抗者，以為恐懼能換來永恆服從——結果卻點燃了蘇格蘭數十年的仇恨烈焰，直到吾病逝於征途仍未平息。這就是放縱怒火的代價！」',
+                    default: '「吾已聽見你的心聲。記住：真正的王者從不讓怒氣替自己做決定。先啟動內心的『模範議會』，讓理智、感受與長遠後果三方辯論，再揮出你最精準的一劍。」'
+                },
+                sttPrompt: '提示：支援瀏覽器語音辨識（中文 zh-TW）與語音朗讀；已啟用男聲篩選並封鎖女聲備援。'
+            },
+            en: {
+                moods: {
+                    wrath: 'Edward I • Iron Wrath',
+                    strategic: 'Edward I • Strategic Contemplation',
+                    reflective: 'Edward I • Late-Life Regret'
+                },
+                statusIdle: 'Awaiting your counsel',
+                statusSpeaking: 'Speaking from the throne...',
+                speeches: {
+                    intro: '"I am Edward the First, King of England. Wrath can level mighty stone walls, yet it can just as easily burn away the allies and kin you hold most dear. Speak what angers you—let us see whether you shall become a beast consumed by fury, or a sovereign who builds defenses and laws."',
+                    work: '"In Westminster and on the battlefield, deceit and blame-shifting are nothing new. If you roar in the moment, you hand them victory—they will paint you as a tyrant without restraint. Hold your Conwy Castle for ninety seconds, keep written proof, and strike back with the cold precision of statute law."',
+                    family: '"Listen well: in a fit of blind rage, I once tore my own son\'s robes to shreds, a deed I later deeply regretted. Fury may serve as a weapon against foes, but to your own blood it is poison. Lay down your crown and sword until your pulse settles, then speak of what truly troubles your heart."',
+                    cost: '"Men call me the Hammer of the Scots. With iron and fire I took Berwick and struck down rebels, believing fear would forge eternal obedience. Instead, I kindled decades of vengeance that burned long after my dying breath. Such is the price of unbridled wrath."',
+                    default: '"I have heard your words. Remember: a true sovereign never lets rage sign his decrees. Summon the Model Parliament within your mind—let reason, feeling, and foresight debate before you draw your sword."'
+                },
+                sttPrompt: 'Tip: Browser speech recognition (English en-GB) and strict male voice synthesis are enabled.'
+            }
+        };
+
+        function setKingLanguage(lang) {
+            currentKingLang = lang;
+            const zhBtn = document.getElementById('langZhBtn');
+            const enBtn = document.getElementById('langEnBtn');
+
+            if (lang === 'en') {
+                enBtn.className = 'px-3 py-1.5 rounded-lg bg-medieval-gold text-medieval-bg transition-all';
+                zhBtn.className = 'px-3 py-1.5 rounded-lg text-medieval-parchmentMuted hover:text-medieval-parchment transition-all';
+            } else {
+                zhBtn.className = 'px-3 py-1.5 rounded-lg bg-medieval-gold text-medieval-bg transition-all';
+                enBtn.className = 'px-3 py-1.5 rounded-lg text-medieval-parchmentMuted hover:text-medieval-parchment transition-all';
+            }
+
+            stopSpeaking();
+            document.getElementById('kingSpeakerBadge').textContent = kingI18n[lang].moods[currentKingMood];
+            document.getElementById('kingSpeechText').textContent = kingI18n[lang].speeches[currentSpeechKey];
+            document.getElementById('speakingIndicator').textContent = kingI18n[lang].statusIdle;
+            document.getElementById('sttStatus').textContent = kingI18n[lang].sttPrompt;
+            playTone(lang === 'en' ? 329.63 : 261.63, 'triangle', 0.15, 0.08);
+        }
 
         function setKingMood(mood) {
+            currentKingMood = mood;
             const leftBrow = document.getElementById('avatar-brow-left');
             const rightBrow = document.getElementById('avatar-brow-right');
             const badge = document.getElementById('kingSpeakerBadge');
@@ -686,19 +756,17 @@
             if (mood === 'wrath') {
                 leftBrow.setAttribute('d', 'M84,81 L102,91');
                 rightBrow.setAttribute('d', 'M136,81 L118,91');
-                badge.textContent = '愛德華一世 • 鐵血怒意';
                 playTone(130.81, 'sawtooth', 0.25, 0.08);
             } else if (mood === 'strategic') {
                 leftBrow.setAttribute('d', 'M84,84 L102,88');
                 rightBrow.setAttribute('d', 'M136,84 L118,88');
-                badge.textContent = '愛德華一世 • 戰略沉思';
                 playTone(220, 'triangle', 0.2, 0.08);
             } else {
                 leftBrow.setAttribute('d', 'M84,88 L102,83');
                 rightBrow.setAttribute('d', 'M136,88 L118,83');
-                badge.textContent = '愛德華一世 • 晚年悔悟';
                 playTone(196, 'sine', 0.3, 0.08);
             }
+            badge.textContent = kingI18n[currentKingLang].moods[mood];
         }
 
         function toggleVoiceOutput() {
@@ -729,7 +797,7 @@
             const wrapper = document.getElementById('kingAvatarWrapper');
             const indicator = document.getElementById('speakingIndicator');
             if (wrapper) wrapper.classList.remove('avatar-speaking');
-            if (indicator) indicator.textContent = '待命聆聽中';
+            if (indicator) indicator.textContent = kingI18n[currentKingLang].statusIdle;
         }
 
         function speakCurrentSpeech() {
@@ -737,63 +805,94 @@
             speakText(text);
         }
 
-        function getPreferredMaleVoice() {
+        function getPreferredMaleVoice(lang) {
             const voices = window.speechSynthesis.getVoices();
             if (!voices || voices.length === 0) return null;
 
-            const maleKeywords = ['yunjhe', 'zhiwei', 'danny', 'male', 'man', 'boy', 'kangkang', 'yunyang', 'yunjian', '男'];
-            const zhVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes('zh'));
+            const femaleBlocklist = [
+                'female', 'woman', 'girl', 'lady',
+                'mei-jia', 'meijia', 'hsiao-chen', 'hsiaochen', 'hsiao-yu', 'xiaoxiao', 'xiaoyi',
+                'hanhan', 'ting-ting', 'tingting', 'sin-ji', 'sinji', 'lili', 'yaoyao',
+                'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'kate', 'serena',
+                'zira', 'hazel', 'susan', 'aria', 'jenny', 'michelle', 'olivia'
+            ];
 
-            // 1. Prioritize Taiwan Mandarin (zh-TW) male voices
-            const twMale = zhVoices.find(v =>
-                v.lang.toLowerCase().includes('tw') &&
-                maleKeywords.some(kw => v.name.toLowerCase().includes(kw))
-            );
-            if (twMale) return twMale;
+            const isFemale = (v) => {
+                const name = (v.name || '').toLowerCase();
+                return femaleBlocklist.some(kw => name.includes(kw));
+            };
 
-            // 2. Any Chinese (zh) male voice
-            const anyZhMale = zhVoices.find(v =>
-                maleKeywords.some(kw => v.name.toLowerCase().includes(kw))
-            );
-            if (anyZhMale) return anyZhMale;
+            if (lang === 'en') {
+                const enMaleKeywords = ['daniel', 'george', 'oliver', 'arthur', 'male', 'ryan', 'david', 'mark', 'guy', 'james', 'thomas', 'lee'];
+                const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en') && !isFemale(v));
 
-            // 3. Fallback to zh-TW voice (with low pitch 0.75 applied)
-            const twVoice = zhVoices.find(v => v.lang.toLowerCase().includes('tw'));
-            if (twVoice) return twVoice;
+                const picked =
+                    enVoices.find(v => v.lang.toLowerCase().includes('gb') && enMaleKeywords.some(kw => v.name.toLowerCase().includes(kw))) ||
+                    enVoices.find(v => enMaleKeywords.some(kw => v.name.toLowerCase().includes(kw))) ||
+                    enVoices.find(v => v.lang.toLowerCase().includes('gb')) ||
+                    enVoices[0] ||
+                    null;
 
-            return zhVoices[0] || null;
+                console.log('[TTS EN]', picked ? `${picked.name} (${picked.lang})` : 'No non-female EN voice found');
+                return picked;
+            }
+
+            const zhMaleKeywords = [
+                'yunjhe', 'zhiwei', 'danny', 'kangkang', 'yunyang', 'yunjian', 'yunxi', 'yunhao',
+                'eddy', 'male', 'man', 'boy', '男'
+            ];
+            const zhVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes('zh') && !isFemale(v));
+
+            const picked =
+                zhVoices.find(v => v.lang.toLowerCase().includes('tw') && zhMaleKeywords.some(kw => v.name.toLowerCase().includes(kw))) ||
+                zhVoices.find(v => zhMaleKeywords.some(kw => v.name.toLowerCase().includes(kw))) ||
+                zhVoices.find(v => v.lang.toLowerCase().includes('tw')) ||
+                zhVoices[0] ||
+                null;
+
+            console.log('[TTS ZH]', picked ? `${picked.name} (${picked.lang})` : 'No non-female ZH voice found');
+            return picked;
         }
 
         function speakText(text) {
             if (!voiceOutputEnabled || !('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
 
-            const cleanText = text.replace(/[「」—•]/g, ' ');
+            const selectedVoice = getPreferredMaleVoice(currentKingLang);
+            const statusEl = document.getElementById('sttStatus');
+            if (!selectedVoice) {
+                if (statusEl) {
+                    statusEl.textContent = currentKingLang === 'en'
+                        ? 'No male English voice installed on this device.'
+                        : '此裝置目前沒有可用的中文男聲語音包（已封鎖女聲備援）。';
+                }
+                return;
+            }
+
+            const cleanText = text.replace(/[「」—•"]/g, ' ');
             const utterance = new SpeechSynthesisUtterance(cleanText);
-            utterance.lang = 'zh-TW';
+            utterance.lang = currentKingLang === 'en' ? 'en-GB' : 'zh-TW';
+            utterance.voice = selectedVoice;
 
             const pitchSlider = document.getElementById('pitchSlider');
             const rateSlider = document.getElementById('rateSlider');
             utterance.pitch = pitchSlider ? parseFloat(pitchSlider.value) : 0.75;
             utterance.rate = rateSlider ? parseFloat(rateSlider.value) : 0.92;
 
-            const selectedVoice = getPreferredMaleVoice();
-            if (selectedVoice) utterance.voice = selectedVoice;
-
             const wrapper = document.getElementById('kingAvatarWrapper');
             const indicator = document.getElementById('speakingIndicator');
 
             utterance.onstart = () => {
                 if (wrapper) wrapper.classList.add('avatar-speaking');
-                if (indicator) indicator.textContent = '王座宣諭中...';
+                if (indicator) indicator.textContent = kingI18n[currentKingLang].statusSpeaking;
             };
             utterance.onend = () => {
                 if (wrapper) wrapper.classList.remove('avatar-speaking');
-                if (indicator) indicator.textContent = '待命聆聽中';
+                if (indicator) indicator.textContent = kingI18n[currentKingLang].statusIdle;
             };
             utterance.onerror = () => {
                 if (wrapper) wrapper.classList.remove('avatar-speaking');
-                if (indicator) indicator.textContent = '待命聆聽中';
+                if (indicator) indicator.textContent = kingI18n[currentKingLang].statusIdle;
             };
 
             window.speechSynthesis.speak(utterance);
@@ -801,20 +900,20 @@
 
         function generateKingReply(userText) {
             const t = userText.toLowerCase();
-            if (t.includes('工作') || t.includes('職場') || t.includes('同事') || t.includes('主管') || t.includes('責任') || t.includes('搶功')) {
+            if (t.includes('工作') || t.includes('職場') || t.includes('同事') || t.includes('主管') || t.includes('責任') || t.includes('搶功') || t.includes('work') || t.includes('blame') || t.includes('boss')) {
+                currentSpeechKey = 'work';
                 setKingMood('strategic');
-                return '「在西敏宮與戰場上，推卸責任與背叛屢見不鮮。若你當場咆哮，正中對方下懷——他們會把你塑造成情緒失控的暴君。先守住你的康威堡（延遲 90 秒），留下白紙黑字的紀錄，再用成文法般的冷靜條理在會議上反擊。」';
-            }
-            if (t.includes('家人') || t.includes('父母') || t.includes('孩子') || t.includes('另一半') || t.includes('後悔') || t.includes('脾氣')) {
+            } else if (t.includes('家人') || t.includes('父母') || t.includes('孩子') || t.includes('另一半') || t.includes('後悔') || t.includes('脾氣') || t.includes('family') || t.includes('regret') || t.includes('temper')) {
+                currentSpeechKey = 'family';
                 setKingMood('reflective');
-                return '「聽著，吾曾因一時暴怒親手撕碎王太子的禮服，事後卻無比懊悔。怒火對外人是武器，對至親卻是毒藥。先放下你的王冠與配劍，等心跳平復後，再告訴他們你真正擔憂的是什麼。」';
-            }
-            if (t.includes('代價') || t.includes('歷史') || t.includes('為什麼') || t.includes('蘇格蘭') || t.includes('華勒斯')) {
+            } else if (t.includes('代價') || t.includes('歷史') || t.includes('為什麼') || t.includes('蘇格蘭') || t.includes('華勒斯') || t.includes('cost') || t.includes('price') || t.includes('scotland')) {
+                currentSpeechKey = 'cost';
                 setKingMood('wrath');
-                return '「世人稱吾為『蘇格蘭人之錘』，吾以鐵血攻陷貝里克、處決反抗者，以為恐懼能換來永恆服從——結果卻點燃了蘇格蘭數十年的仇恨烈焰，直到吾病逝於征途仍未平息。這就是放縱怒火的代價！」';
+            } else {
+                currentSpeechKey = 'default';
+                setKingMood('strategic');
             }
-            setKingMood('strategic');
-            return '「吾已聽見你的心聲。記住：真正的王者從不讓怒氣替自己做決定。先啟動內心的『模範議會』，讓理智、感受與長遠後果三方辯論，再揮出你最精準的一劍。」';
+            return kingI18n[currentKingLang].speeches[currentSpeechKey];
         }
 
         function askKing(promptText) {
@@ -851,26 +950,26 @@
             }
 
             recognition = new SpeechRecognition();
-            recognition.lang = 'zh-TW';
+            recognition.lang = currentKingLang === 'en' ? 'en-GB' : 'zh-TW';
             recognition.interimResults = false;
             recognition.maxAlternatives = 1;
 
             recognition.onstart = () => {
                 isListening = true;
-                micLabel.textContent = '聆聽中...';
+                micLabel.textContent = currentKingLang === 'en' ? 'Listening...' : '聆聽中...';
                 micBtn.classList.add('ring-2', 'ring-medieval-gold');
-                statusEl.textContent = '正在聆聽你的聲音，請對麥克風說話...';
+                statusEl.textContent = currentKingLang === 'en' ? 'Listening to your voice...' : '正在聆聽你的聲音，請對麥克風說話...';
             };
 
             recognition.onresult = (event) => {
                 const transcript = event.results[0][0].transcript;
                 document.getElementById('kingInput').value = transcript;
-                statusEl.textContent = `已辨識語音：「${transcript}」`;
+                statusEl.textContent = currentKingLang === 'en' ? `Heard: "${transcript}"` : `已辨識語音：「${transcript}」`;
                 submitKingInput();
             };
 
             recognition.onerror = (event) => {
-                statusEl.textContent = `語音辨識中斷（${event.error}），請確認麥克風權限或改用文字輸入。`;
+                statusEl.textContent = currentKingLang === 'en' ? `Speech recognition stopped (${event.error}).` : `語音辨識中斷（${event.error}），請確認麥克風權限或改用文字輸入。`;
             };
 
             recognition.onend = () => {
